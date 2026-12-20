@@ -1,0 +1,19 @@
+{
+  "project": "bendungan",
+  "fps": 30,
+  "keywords": {
+    "warn": ["salah", "jebol", "deras", "hanyut", "masalahnya", "meretakkan", "tipis", "merembes", "mengangkat", "ekstrem", "meluber", "merusak"],
+    "solve": ["kering", "total", "progres", "kuat", "kedap", "terkendali", "aman", "selamat", "nyalakan", "tenang"],
+    "tech": ["bendungan", "beton", "terowongan", "pengalih", "sungai", "pondasi", "semen", "turbin", "listrik", "waduk", "irigasi"],
+    "key": ["pertama", "raksasa", "sementara", "melengkung", "busur", "panah", "tebal", "otomatis", "bertingkat", "terakhir"]
+  },
+  "shots": [
+    { "id": "01", "start": 0.0,  "end": 7.0,   "top_label": "Bendungan Raksasa",       "label_role": "key" },
+    { "id": "02", "start": 7.0,  "end": 14.0,  "top_label": "Arus Sungai Deras",       "label_role": "warn" },
+    { "id": "03", "start": 14.0, "end": 21.8,  "top_label": "Terowongan Pengalih 10%", "label_role": "solve" },
+    { "id": "04", "start": 21.8, "end": 42.5,  "top_label": "Bentuk Busur Panah 35%",  "label_role": "key" },
+    { "id": "05", "start": 42.5, "end": 60.2,  "top_label": "Kunci Bedrock 65%",       "label_role": "tech" },
+    { "id": "06", "start": 60.2, "end": 78.5,  "top_label": "Spillway & Turbin 85%",   "label_role": "warn" },
+    { "id": "07", "start": 78.5, "end": 99.24, "top_label": "Bendungan Jadi 100%",     "label_role": "solve" }
+  ]
+}
