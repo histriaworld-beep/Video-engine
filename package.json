@@ -1,0 +1,25 @@
+{
+  "name": "video-engine",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/histriaworld-beep/Video-engine.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/histriaworld-beep/Video-engine/issues"
+  },
+  "homepage": "https://github.com/histriaworld-beep/Video-engine#readme",
+  "dependencies": {
+    "playwright": "^1.66.1",
+    "three": "^0.187.0"
+  }
+}

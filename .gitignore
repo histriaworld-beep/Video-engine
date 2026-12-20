@@ -1,0 +1,9 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+projects/*/frames/
+projects/*/clips/
+projects/*/output/*.mp4
+projects/*/audio/temp/
+projects/*/qc_grid.png
