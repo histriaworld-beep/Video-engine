@@ -4,17 +4,18 @@ import path from 'node:path';
 import { chromium } from 'playwright';
 
 /**
- * engine/render_shot.mjs
- * Merender 1 sesi (shot) Three.js NPR menggunakan Playwright headless Chromium (SwiftShader CPU).
- * Dipanggil otomatis oleh render.sh:
- *   node engine/render_shot.mjs --project <name> --shot <id> --width <W> --height <H> --fps <F> --mode <draft|final> --out <dir> [--resume]
+ * engine/render_shot.mjs (v6 — Strict Error Handling + --validate Dry-Run)
+ * - ZERO silent fallback: jika import/runtime scene error, proses langsung gagal (exit 1)!
+ * - Menggunakan createStudioRenderer() dari visualEngine.js (zero double-renderer).
+ * - Mode --validate: uji 3 frame (awal, tengah, akhir) + cek console/WebGL/NaN tanpa render penuh.
  */
 
 function parseArgs(argv) {
-  const out = { resume: false, mode: 'draft', fps: 15, width: 540, height: 960 };
+  const out = { resume: false, validate: false, mode: 'draft', fps: 15, width: 540, height: 960 };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--resume') out.resume = true;
+    else if (a === '--validate') out.validate = true;
     else if (a.startsWith('--')) out[a.slice(2)] = argv[++i];
   }
   out.width = Number(out.width);
@@ -58,125 +59,42 @@ function startStaticServer(rootDir) {
 <body>
 <script type="module">
 import * as THREE from 'three';
-import { createNprWater } from '/engine/helpers/nprWater.js';
-import { snapToSurface, checkPlacement } from '/engine/helpers/snapToSurface.js';
-
-function easeInOutQuint(x) {
-  return x < 0.5 ? 16 * x * x * x * x * x : 1 - Math.pow(-2 * x + 2, 5) / 2;
-}
-
-function createToonGradient() {
-  const data = new Uint8Array([90, 90, 90, 255, 175, 175, 175, 255, 255, 255, 255, 255]);
-  const tex = new THREE.DataTexture(data, 3, 1, THREE.RGBAFormat);
-  tex.minFilter = THREE.NearestFilter;
-  tex.magFilter = THREE.NearestFilter;
-  tex.generateMipmaps = false;
-  tex.needsUpdate = true;
-  return tex;
-}
-
-function addHullOutline(mesh, thickness = 1.035, color = 0x181a20) {
-  const mat = new THREE.MeshBasicMaterial({ color, side: THREE.BackSide });
-  const hull = new THREE.Mesh(mesh.geometry, mat);
-  hull.scale.setScalar(thickness);
-  mesh.add(hull);
-}
+import { createStudioRenderer, createToonGradient, addNormalHullOutline } from '/engine/core/visualEngine.js';
 
 window.__initEngine = async ({ width, height, mode, project, shot }) => {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-  renderer.setSize(width, height, false);
-  renderer.setPixelRatio(1);
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.NoToneMapping;
-  renderer.shadowMap.enabled = mode === 'final';
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  document.body.appendChild(renderer.domElement);
-
+  const renderer = createStudioRenderer(width, height, mode);
   const scene = new THREE.Scene();
-  const skyColor = 0xbde0fe;
-  scene.background = new THREE.Color(skyColor);
-  scene.fog = new THREE.Fog(skyColor, 40, 155);
-
-  const camera = new THREE.PerspectiveCamera(40, width / height, 0.5, 250);
+  const camera = new THREE.PerspectiveCamera(40, width / height, 0.5, 280);
   camera.position.set(12, 9, 18);
   camera.lookAt(0, 1.5, 0);
 
-  // Lighting NPR (bayangan kebiruan hidup, frustum ketat anti flickering)
-  const hemi = new THREE.HemisphereLight(0xd9efff, 0x7c8a6e, 0.95);
-  scene.add(hemi);
-
-  const sun = new THREE.DirectionalLight(0xfff5e4, 1.25);
-  sun.position.set(18, 28, 14);
-  if (mode === 'final') {
-    sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048);
-    sun.shadow.bias = -0.0005;
-    sun.shadow.normalBias = 0.03;
-    sun.shadow.camera.left = -22;
-    sun.shadow.camera.right = 22;
-    sun.shadow.camera.top = 22;
-    sun.shadow.camera.bottom = -22;
-    sun.shadow.camera.near = 1;
-    sun.shadow.camera.far = 90;
-  }
-  scene.add(sun);
-
-  // Coba muat adegan kustom: /projects/<project>/scenes/shot_<id>.mjs
   const sceneUrl = \`/projects/\${project}/scenes/shot_\${shot.id}.mjs\`;
-  let updateFn = null;
-
-  try {
-    const mod = await import(sceneUrl);
-    if (typeof mod.buildShot === 'function') {
-      updateFn = await mod.buildShot({ scene, camera, renderer, THREE, shot, mode, createToonGradient, addHullOutline });
-    }
-  } catch (err) {
-    // Fallback scene demo NPR (3-layer world + air gelombang silang + snapToSurface)
-    const grad = createToonGradient();
-    const water = createNprWater({ fogColor: skyColor, fogNear: 40, fogFar: 155, segments: mode === 'final' ? 96 : 48 });
-    water.position.y = 0;
-    scene.add(water);
-
-    // Pulau / tanggul (Midground)
-    const landMat = new THREE.MeshToonMaterial({ color: 0x8abf69, gradientMap: grad });
-    const land = new THREE.Mesh(new THREE.CylinderGeometry(7.5, 9.2, 2.2, 24), landMat);
-    land.position.y = 0.3;
-    land.receiveShadow = mode === 'final';
-    scene.add(land);
-
-    // Struktur utama beton
-    const concreteMat = new THREE.MeshToonMaterial({ color: 0xcfcbc4, gradientMap: grad });
-    const block = new THREE.Mesh(new THREE.BoxGeometry(5, 2.6, 3.2), concreteMat);
-    block.castShadow = mode === 'final';
-    block.receiveShadow = mode === 'final';
-    addHullOutline(block, 1.03);
-    scene.add(block);
-    snapToSurface(block, land, { shadowParent: scene, shadowOpacity: 0.28 });
-
-    // Penanda logika penempatan
-    checkPlacement('HeroConcreteBlock', 'structure', 'LAND_DRY');
-
-    // Bukit jauh (Background/Horizon — castShadow: false untuk hemat CPU)
-    const hillMat = new THREE.MeshToonMaterial({ color: 0x8da9b8, gradientMap: grad });
-    for (let i = 0; i < 6; i++) {
-      const hill = new THREE.Mesh(new THREE.ConeGeometry(16 + i * 2, 12 + (i % 3) * 4, 8), hillMat);
-      const ang = (i / 6) * Math.PI * 2;
-      hill.position.set(Math.cos(ang) * 75, 4, Math.sin(ang) * 75 - 15);
-      hill.castShadow = false;
-      scene.add(hill);
-    }
-
-    updateFn = (tSec, progress) => {
-      water.userData.update(tSec);
-      const e = easeInOutQuint(progress);
-      camera.position.set(12 - e * 5, 8.5 - e * 1.5, 19 - e * 4);
-      camera.lookAt(0, 1.8, 0);
-    };
+  const mod = await import(sceneUrl);
+  if (typeof mod.buildShot !== 'function') {
+    throw new Error(\`Scene \${sceneUrl} tidak mengekspor fungsi buildShot()\`);
   }
+
+  const updateFn = await mod.buildShot({
+    scene,
+    camera,
+    renderer,
+    THREE,
+    shot,
+    mode,
+    createToonGradient,
+    addHullOutline: addNormalHullOutline,
+  });
 
   window.__renderFrame = (timeSec, progress) => {
     if (updateFn) updateFn(timeSec, progress);
+    if (!Number.isFinite(camera.position.x) || !Number.isFinite(camera.position.y) || !Number.isFinite(camera.position.z)) {
+      throw new Error(\`NaN camera position pada t=\${timeSec}\`);
+    }
     renderer.render(scene, camera);
+    return {
+      children: scene.children.length,
+      cam: [camera.position.x, camera.position.y, camera.position.z],
+    };
   };
 };
 </script>
@@ -205,8 +123,8 @@ window.__initEngine = async ({ width, height, mode, project, shot }) => {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  if (!args.project || !args.shot || !args.out) {
-    throw new Error('Argumen wajib: --project, --shot, --out');
+  if (!args.project || !args.shot || (!args.out && !args.validate)) {
+    throw new Error('Argumen wajib: --project, --shot, dan (--out atau --validate)');
   }
 
   const rootDir = process.cwd();
@@ -222,7 +140,7 @@ async function main() {
   const duration = Math.max(0.1, endSec - startSec);
   const totalFrames = Math.max(1, Math.round(duration * args.fps));
 
-  fs.mkdirSync(args.out, { recursive: true });
+  if (args.out) fs.mkdirSync(args.out, { recursive: true });
 
   const { server, port } = await startStaticServer(rootDir);
   const browser = await chromium.launch({
@@ -238,13 +156,35 @@ async function main() {
     ],
   });
 
+  const errors = [];
   try {
     const page = await browser.newPage({ viewport: { width: args.width, height: args.height } });
+    page.on('pageerror', (err) => errors.push(`PAGEERROR: ${err.message}`));
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') errors.push(`CONSOLE_ERROR: ${msg.text()}`);
+    });
+
     await page.goto(`http://127.0.0.1:${port}/__player.html`, { waitUntil: 'networkidle' });
     await page.evaluate(
       (payload) => window.__initEngine(payload),
       { width: args.width, height: args.height, mode: args.mode, project: args.project, shot }
     );
+
+    if (args.validate) {
+      const probes = [0, 0.5, 1.0];
+      for (const p of probes) {
+        const tSec = startSec + p * duration;
+        const info = await page.evaluate(([t, pr]) => window.__renderFrame(t, pr), [tSec, p]);
+        if (info.children < 3) {
+          throw new Error(`Shot ${args.shot} memiliki terlalu sedikit objek (${info.children})`);
+        }
+      }
+      if (errors.length > 0) {
+        throw new Error(`Shot ${args.shot} errors:\n` + errors.join('\n'));
+      }
+      console.log(`    OK VALIDATE Shot ${args.shot} (${duration.toFixed(2)}s, 3 key frames clean)`);
+      return;
+    }
 
     let skipped = 0;
     let rendered = 0;
@@ -264,6 +204,9 @@ async function main() {
       rendered++;
     }
 
+    if (errors.length > 0) {
+      throw new Error(`Shot ${args.shot} render selesai dengan error:\n` + errors.join('\n'));
+    }
     console.log(`    Shot ${args.shot}: rendered=${rendered}, skipped=${skipped}, total=${totalFrames}`);
   } finally {
     await browser.close();

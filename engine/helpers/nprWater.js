@@ -1,22 +1,27 @@
 import * as THREE from 'three';
 
 /**
- * Stylized NPR Water — Anti "ulat bergelinding", anti ujung kotak, tanpa outline hitam.
- * Menggunakan 4 lapis gelombang silang (cross-directional) + gradasi dangkal/dalam + busa puncak.
+ * engine/helpers/nprWater.js (v6)
+ * Stylized NPR Water dengan:
+ * - 4 lapis gelombang silang (cross-directional)
+ * - Gradasi dalam/dangkal + riak caustics bergerak
+ * - Buih tepian kiri/kanan (shoreline foam) + kilau matahari stylized (specular glint)
+ * - Horizon fog blend lembut
  */
 export function createNprWater(options = {}) {
   const {
     width = 240,
     depth = 240,
     segments = 96,
-    shallowColor = 0x3cc5d8,
-    deepColor = 0x1d70b8,
+    shallowColor = 0x39c4d6,
+    deepColor = 0x1762a6,
     foamColor = 0xf4fbff,
     waveHeight = 0.22,
     waveSpeed = 1.0,
     fogColor = 0xbde0fe,
-    fogNear = 45,
-    fogFar = 165,
+    fogNear = 48,
+    fogFar = 175,
+    shoreFoam = true,
   } = options;
 
   const geo = new THREE.PlaneGeometry(width, depth, segments, segments);
@@ -32,6 +37,7 @@ export function createNprWater(options = {}) {
     uFogColor: { value: new THREE.Color(fogColor) },
     uFogNear: { value: fogNear },
     uFogFar: { value: fogFar },
+    uShoreFoam: { value: shoreFoam ? 1.0 : 0.0 },
   };
 
   const mat = new THREE.ShaderMaterial({
@@ -50,7 +56,6 @@ export function createNprWater(options = {}) {
         vec3 p = position;
         float t = uTime * uWaveSpeed;
 
-        // 4 lapis gelombang silang (mencegah pola "ulat bergelinding" 1 arah)
         float w1 = sin(dot(p.xz, vec2(0.28, 0.14)) + t * 1.45) * 0.45;
         float w2 = sin(dot(p.xz, vec2(-0.19, 0.31)) + t * 1.15) * 0.30;
         float w3 = sin(dot(p.xz, vec2(0.47, -0.38)) + t * 2.10) * 0.15;
@@ -73,26 +78,37 @@ export function createNprWater(options = {}) {
       uniform vec3 uFogColor;
       uniform float uFogNear;
       uniform float uFogFar;
+      uniform float uShoreFoam;
       varying float vElev;
       varying vec2 vUv;
       varying float vFogDepth;
 
       void main() {
-        // Gradasi warna stylized (band halus khas NPR)
         float h = smoothstep(-0.20, 0.20, vElev);
         vec3 col = mix(uDeep, uShallow, h);
 
-        // Pola riak / caustics tipis bergerak
-        float c1 = sin((vUv.x * 65.0 + uTime * 0.35) + sin(vUv.y * 45.0 - uTime * 0.25));
-        float c2 = cos((vUv.y * 58.0 - uTime * 0.30) + cos(vUv.x * 40.0 + uTime * 0.20));
-        float ripple = smoothstep(0.72, 0.96, c1 * c2);
+        // Caustics & riak stylized
+        float c1 = sin((vUv.x * 52.0 + uTime * 0.35) + sin(vUv.y * 42.0 - uTime * 0.25));
+        float c2 = cos((vUv.y * 54.0 - uTime * 0.30) + cos(vUv.x * 36.0 + uTime * 0.20));
+        float ripple = smoothstep(0.70, 0.96, c1 * c2);
         col = mix(col, uFoam, ripple * 0.24);
 
-        // Garis busa putih tipis di puncak gelombang
-        float crestFoam = smoothstep(0.13, 0.20, vElev);
-        col = mix(col, uFoam, crestFoam * 0.55);
+        // Stylized sun glint strip di puncak gelombang
+        float glint = smoothstep(0.14, 0.21, vElev) * smoothstep(0.3, 0.9, sin(vUv.y * 48.0 - uTime * 1.4));
+        col = mix(col, vec3(1.0), glint * 0.42);
 
-        // Blend lembut ke fog cakrawala (menghilangkan ujung kotak di kejauhan)
+        // Buih tepian sungai kiri/kanan
+        if (uShoreFoam > 0.5) {
+          float edgeDist = min(vUv.x, 1.0 - vUv.x);
+          float shoreWave = 0.05 + 0.015 * sin(vUv.y * 68.0 - uTime * 2.2);
+          float shore = smoothstep(shoreWave + 0.04, shoreWave * 0.5, edgeDist);
+          col = mix(col, uFoam, shore * 0.72);
+        }
+
+        // Crest foam puncak
+        float crestFoam = smoothstep(0.14, 0.21, vElev);
+        col = mix(col, uFoam, crestFoam * 0.48);
+
         float fogFactor = smoothstep(uFogNear, uFogFar, vFogDepth);
         col = mix(col, uFogColor, fogFactor);
 
@@ -110,10 +126,6 @@ export function createNprWater(options = {}) {
   return mesh;
 }
 
-/**
- * Ribbon aliran air berbelok (saluran bendungan / spillway / arus)
- * Menggunakan CatmullRomCurve3 + UV-scrolling + alpha fade kiri/kanan (anti coretan spidol).
- */
 export function createFlowRibbon(curvePoints, options = {}) {
   const {
     width = 1.6,
@@ -185,17 +197,12 @@ export function createFlowRibbon(curvePoints, options = {}) {
       varying vec2 vUv;
 
       void main() {
-        // Memudar lembut di tepi kiri & kanan (tidak seperti garis spidol)
         float edgeFade = smoothstep(0.0, 0.22, vUv.x) * smoothstep(1.0, 0.78, vUv.x);
-
-        // Garis arus mengalir sepanjang kurva
         float stream = sin((vUv.y - uTime * uSpeed) * 14.0 + sin(vUv.x * 10.0) * 1.6);
-        float streak = smoothstep(0.45, 0.90, stream);
-
-        // Garis buih putih tipis di tepi aliran
+        float streak = smoothstep(0.42, 0.90, stream);
         float edgeFoam = smoothstep(0.18, 0.08, min(vUv.x, 1.0 - vUv.x));
 
-        vec3 col = mix(uColor, uFoam, max(streak * 0.45, edgeFoam * 0.65));
+        vec3 col = mix(uColor, uFoam, max(streak * 0.48, edgeFoam * 0.68));
         float alpha = edgeFade * uOpacity;
         gl_FragColor = vec4(col, alpha);
       }

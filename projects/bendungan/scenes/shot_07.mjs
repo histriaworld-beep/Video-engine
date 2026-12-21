@@ -1,90 +1,115 @@
-import { buildBendunganWorld, addCleanEdges, easeInOutQuint } from './bendungan_world.js';
+import {
+  buildBendunganWorld, createArchDam, createDiversionTunnel, createPowerhouse,
+  createTransmissionTower, createCatenaryCable, createSignboard, faceCameraYawOnly,
+  playCameraTimeline, dollyCamera, orbitCamera, easeInOutQuint,
+} from './bendungan_world.js';
 
 /**
- * Shot 07 (78.5s -> 99.24s | Progres 85% -> 100% + CTA):
- * - Terowongan pengalih ditutup
- * - Waduk terisi penuh air biru tenang
- * - Lampu puncak bendungan & rumah pembangkit menyala
- * - Wide heroic vista + host merayakan 100%!
+ * Shot 07 v6 (78.5 -> 99.24s | Progres 85% -> 100% + Finale):
+ * Golden finale preset + reusable diversion tunnel w/ sliding plug + catenary TubeGeometry cables
+ * + true wide grand pull-back (radius 36)!
  */
-export async function buildShot({ scene, camera, THREE, createToonGradient, mode }) {
-  const world = buildBendunganWorld({ scene, THREE, createToonGradient, mode });
+export async function buildShot({ scene, camera, THREE, mode }) {
+  const world = buildBendunganWorld({ scene, mode, preset: 'golden_finale' });
   world.host.userData.setMood('happy');
-  world.host.position.set(8.6, 7.05, 4.8);
-  world.host.scale.setScalar(1.1);
 
-  // Bendungan lengkung final + crest
-  const segCount = 9;
-  for (let i = 0; i < segCount; i++) {
-    const t = i / (segCount - 1);
-    const angle = (t - 0.5) * 1.15;
-    const x = Math.sin(angle) * 14.8;
-    const z = -9.5 + (Math.cos(angle) - 1.0) * 10.5;
-    const seg = new THREE.Mesh(new THREE.BoxGeometry(2.35, 8.4, 2.6), world.concreteMat);
-    seg.position.set(x, 3.6, z);
-    seg.rotation.y = angle;
-    addCleanEdges(seg, 24, 0x1b1e28, 0.78);
-    scene.add(seg);
-  }
+  const damGroup = createArchDam(world.mats, { isFinal: world.isFinal });
+  scene.add(damGroup);
 
-  // Terowongan pengalih ditutup pelat baja
-  const plug = new THREE.Mesh(
-    new THREE.BoxGeometry(0.6, 3.4, 4.0),
-    new THREE.MeshToonMaterial({ color: 0x475569, gradientMap: world.grad })
+  // Reuse diversionTunnel resmi (bukan kotak duplikat!) dengan sliding plug gate
+  const tunnel = createDiversionTunnel(world.mats, { isFinal: world.isFinal, withPlug: true });
+  tunnel.position.set(-1.5, 0, 3.0);
+  scene.add(tunnel);
+  const { plug } = tunnel.userData;
+
+  const reservoir = new THREE.Mesh(
+    new THREE.BoxGeometry(16.0, 7.6, 30),
+    world.mats.reservoir
   );
-  plug.position.set(-7.3, 4.2, -9.5);
-  addCleanEdges(plug, 24, 0x1b1e28, 0.8);
-  scene.add(plug);
-
-  // Air waduk belakang bendungan perlahan naik tenang
-  const reservoirMat = new THREE.MeshToonMaterial({ color: 0x2ca8d8, gradientMap: world.grad });
-  const reservoir = new THREE.Mesh(new THREE.BoxGeometry(15.2, 7.2, 26), reservoirMat);
-  reservoir.position.set(0, -1.5, -23.0);
+  reservoir.position.set(0, -1.6, -26.0);
   scene.add(reservoir);
 
-  // Rumah pembangkit listrik + lampu di puncak bendungan
-  const ph = new THREE.Mesh(
-    new THREE.BoxGeometry(4.4, 2.6, 3.2),
-    new THREE.MeshToonMaterial({ color: 0xe2dfd8, gradientMap: world.grad })
-  );
-  ph.position.set(3.2, 1.3, -4.8);
-  addCleanEdges(ph, 24, 0x1b1e28, 0.75);
+  const ph = createPowerhouse(world.mats, world.isFinal);
+  ph.position.set(2.2, 0.3, -4.4);
+  ph.userData.setPowerOn(false);
   scene.add(ph);
 
-  const glowMat = new THREE.MeshBasicMaterial({ color: 0x334155 });
-  const lamps = [];
-  for (let i = 0; i < 5; i++) {
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 1.6, 8), new THREE.MeshBasicMaterial({ color: 0x1e293b }));
-    pole.position.set(-5.6 + i * 2.8, 8.6, -9.4);
-    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.32, 12, 10), glowMat);
-    bulb.position.set(-5.6 + i * 2.8, 9.5, -9.4);
+  // Lampu penerangan di sepanjang puncak bendungan
+  const poleMat = new THREE.MeshBasicMaterial({ color: 0x1e293b });
+  const glowMat = new THREE.MeshBasicMaterial({ color: 0x475569 });
+  for (let i = 0; i < 6; i++) {
+    const x = -6.0 + i * 2.4;
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.07, 1.35, 8), poleMat);
+    pole.position.set(x, 8.95, -9.8);
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 8), glowMat);
+    bulb.position.set(x, 9.68, -9.8);
     scene.add(pole, bulb);
-    lamps.push(bulb);
   }
 
-  return (tSec, progress) => {
+  // Menara transmisi lattice + kabel catenary TubeGeometry (bukan THREE.Line 1px!)
+  const tower = createTransmissionTower(world.mats, world.isFinal);
+  tower.position.set(11.6, 7.12, -8.5);
+  scene.add(tower);
+
+  const cable1 = createCatenaryCable(
+    new THREE.Vector3(5.65, 2.45, -4.2),
+    new THREE.Vector3(8.5, 8.8, -6.4),
+    new THREE.Vector3(11.6, 13.3, -8.5),
+    world.mats,
+    0.08
+  );
+  const cable2 = createCatenaryCable(
+    new THREE.Vector3(5.65, 2.45, -4.6),
+    new THREE.Vector3(8.8, 9.5, -6.6),
+    new THREE.Vector3(11.6, 14.55, -8.5),
+    world.mats,
+    0.08
+  );
+  scene.add(cable1, cable2);
+
+  const sign100 = createSignboard('100%', 'BENDUNGAN JADI!', { bg: '#132a1c', accent: '#4ad36f', width: 5.4, height: 2.0 });
+  sign100.position.set(0, 12.6, -9.8);
+  sign100.visible = false;
+  scene.add(sign100);
+
+  return (tSec) => {
     world.updateAmbient(tSec);
     const localT = tSec - 78.5;
 
-    // Pintu terowongan turun menutup
-    const closeT = easeInOutQuint(Math.min(1, localT / 3.0));
-    plug.position.y = 4.2 - closeT * 3.1;
+    if (plug) {
+      plug.position.y = 5.2 - easeInOutQuint(Math.min(1, localT / 3.2)) * 3.55;
+    }
+    const fillT = easeInOutQuint(Math.min(1, Math.max(0, (localT - 1.5) / 7.2)));
+    reservoir.position.y = -1.6 + fillT * 4.55;
 
-    // Air waduk terisi naik perlahan
-    const fillT = easeInOutQuint(Math.min(1, Math.max(0, (localT - 1.5) / 7.5)));
-    reservoir.position.y = -1.5 + fillT * 4.4;
+    const on = localT >= 8.8;
+    glowMat.color.setHex(on ? 0xffe066 : 0x475569);
+    ph.userData.setPowerOn(on);
+    sign100.visible = localT >= 10.6;
 
-    // Lampu pembangkit menyala saat mendekati 100% (~10s+)
-    glowMat.color.setHex(localT >= 9.0 ? 0xffeb3b : 0x334155);
+    world.host.userData.armR.rotation.z = 2.25 + Math.sin(tSec * 5.0) * 0.20;
+    world.host.userData.armL.rotation.z = -2.25 - Math.sin(tSec * 5.0) * 0.20;
 
-    // Host merayakan 100%
-    world.host.userData.armR.rotation.z = -2.35 + Math.sin(tSec * 5.2) * 0.2;
-    world.host.userData.armL.rotation.z = 2.35 - Math.sin(tSec * 5.2) * 0.2;
+    playCameraTimeline([
+      {
+        start: 0.0, end: 4.0,
+        apply: (p) => dollyCamera(camera, [1.5, 6.6, 10.6], [-1.0, 5.8, 6.8], [-7.6, 2.2, -8.5], p),
+      },
+      {
+        start: 4.0, end: 9.8,
+        apply: (p) => dollyCamera(camera, [1.8, 8.8, 17.5], [2.4, 6.8, 13.5], [1.2, 3.8, -6.5], p),
+      },
+      {
+        start: 9.8, end: 13.2,
+        apply: (p) => dollyCamera(camera, [6.4, 9.3, 9.8], [7.2, 9.4, 8.8], [9.2, 9.2, 5.2], p),
+      },
+      {
+        start: 13.2, end: 20.74,
+        apply: (p) => orbitCamera(camera, [0, 4.5, -9.5], p, { radius: 38, heightStart: 17.5, heightEnd: 23.0, startAngle: 0.28, endAngle: -0.25 }),
+      },
+    ], localT);
 
-    // Wide heroic pull-back
-    const e = easeInOutQuint(progress);
-    camera.position.set(1.5 + e * 3.2, 8.8 + e * 4.2, 16.5 + e * 9.5);
-    camera.lookAt(0, 3.8, -8.5);
-    world.host.lookAt(camera.position.x, world.host.position.y, camera.position.z);
+    faceCameraYawOnly(world.host, camera);
+    faceCameraYawOnly(sign100, camera);
   };
 }

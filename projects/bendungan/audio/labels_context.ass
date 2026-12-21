@@ -1,0 +1,33 @@
+[Script Info]
+Title: Concept Callouts v5
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: TopLabel,Montserrat ExtraBold,68,&H003BD4FF&,&H00FFFFFF&,&H0012151E&,&H90000000&,-1,0,0,0,100,100,1,0,1,7,3,8,80,120,200,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.00,TopLabel,,0,0,0,,{\c&H003BD4FF&\fad(100,140)\fscx108\fscy108\t(0,110,\fscx100\fscy100)}Bendungan Raksasa
+Dialogue: 0,0:00:03.79,0:00:06.79,TopLabel,,0,0,0,,{\c&H003844F0&\fad(100,140)\fscx108\fscy108\t(0,110,\fscx100\fscy100)}Salah Hitung: Jebol!
+Dialogue: 0,0:00:07.20,0:00:11.19,TopLabel,,0,0,0,,{\c&H003844F0&\fad(100,140)\fscx108\fscy108\t(0,110,\fscx100\fscy100)}Arus Sungai Deras
+Dialogue: 0,0:00:11.40,0:00:13.80,TopLabel,,0,0,0,,{\c&H003844F0&\fad(100,140)\fscx108\fscy108\t(0,110,\fscx100\fscy100)}Beton Hanyut!
+Dialogue: 0,0:00:14.19,0:00:17.60,TopLabel,,0,0,0,,{\c&H00EED322&\fad(100,140)\fscx108\fscy108\t(0,110,\fscx100\fscy100)}Terowongan Pengalih
+Dialogue: 0,0:00:17.80,0:00:19.80,TopLabel,,0,0,0,,{\c&H006FD34A&\fad(100,140)\fscx108\fscy108\t(0,110,\fscx100\fscy100)}Dasar Kering Total
+Dialogue: 0,0:00:20.00,0:00:21.60,TopLabel,,0,0,0,,{\c&H006FD34A&\fad(100,140)\fscx108\fscy108\t(0,110,\fscx100\fscy100)}Progres 10%
+Dialogue: 0,0:00:22.00,0:00:29.80,TopLabel,,0,0,0,,{\c&H003844F0&\fad(100,140)\fscx108\fscy108\t(0,110,\fscx100\fscy100)}Tembok Lurus Tipis
+Dialogue: 0,0:00:30.60,0:00:35.79,TopLabel,,0,0,0,,{\c&H003BD4FF&\fad(100,140)\fscx108\fscy108\t(0,110,\fscx100\fscy100)}Bentuk Busur Panah
+Dialogue: 0,0:00:36.00,0:00:40.79,TopLabel,,0,0,0,,{\c&H00EED322&\fad(100,140)\fscx108\fscy108\t(0,110,\fscx100\fscy100)}Bawah Lebih Tebal
+Dialogue: 0,0:00:41.00,0:00:42.39,TopLabel,,0,0,0,,{\c&H006FD34A&\fad(100,140)\fscx108\fscy108\t(0,110,\fscx100\fscy100)}Progres 35%
+Dialogue: 0,0:00:42.79,0:00:50.20,TopLabel,,0,0,0,,{\c&H003844F0&\fad(100,140)\fscx108\fscy108\t(0,110,\fscx100\fscy100)}Rembesan Bawah!
+Dialogue: 0,0:00:50.60,0:00:58.60,TopLabel,,0,0,0,,{\c&H00EED322&\fad(100,140)\fscx108\fscy108\t(0,110,\fscx100\fscy100)}Kunci Bedrock & Grout
+Dialogue: 0,0:00:58.79,0:01:00.10,TopLabel,,0,0,0,,{\c&H006FD34A&\fad(100,140)\fscx108\fscy108\t(0,110,\fscx100\fscy100)}Progres 65%
+Dialogue: 0,0:01:00.60,0:01:06.79,TopLabel,,0,0,0,,{\c&H003844F0&\fad(100,140)\fscx108\fscy108\t(0,110,\fscx100\fscy100)}Hujan Ekstrem!
+Dialogue: 0,0:01:07.20,0:01:16.79,TopLabel,,0,0,0,,{\c&H00EED322&\fad(100,140)\fscx108\fscy108\t(0,110,\fscx100\fscy100)}Spillway & Turbin
+Dialogue: 0,0:01:17.00,0:01:18.40,TopLabel,,0,0,0,,{\c&H006FD34A&\fad(100,140)\fscx108\fscy108\t(0,110,\fscx100\fscy100)}Progres 85%
+Dialogue: 0,0:01:18.79,0:01:23.20,TopLabel,,0,0,0,,{\c&H003BD4FF&\fad(100,140)\fscx108\fscy108\t(0,110,\fscx100\fscy100)}Tutup Terowongan
+Dialogue: 0,0:01:23.59,0:01:28.79,TopLabel,,0,0,0,,{\c&H00EED322&\fad(100,140)\fscx108\fscy108\t(0,110,\fscx100\fscy100)}Waduk Penuh & Listrik
+Dialogue: 0,0:01:29.20,0:01:32.20,TopLabel,,0,0,0,,{\c&H006FD34A&\fad(100,140)\fscx108\fscy108\t(0,110,\fscx100\fscy100)}Selesai 100%!

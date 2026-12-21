@@ -1,0 +1,7 @@
+file '/workspaces/Video-engine/projects/bendungan/clips/shot_01.mp4'
+file '/workspaces/Video-engine/projects/bendungan/clips/shot_02.mp4'
+file '/workspaces/Video-engine/projects/bendungan/clips/shot_03.mp4'
+file '/workspaces/Video-engine/projects/bendungan/clips/shot_04.mp4'
+file '/workspaces/Video-engine/projects/bendungan/clips/shot_05.mp4'
+file '/workspaces/Video-engine/projects/bendungan/clips/shot_06.mp4'
+file '/workspaces/Video-engine/projects/bendungan/clips/shot_07.mp4'

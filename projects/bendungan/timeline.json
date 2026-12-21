@@ -8,12 +8,34 @@
     "key": ["pertama", "raksasa", "sementara", "melengkung", "busur", "panah", "tebal", "otomatis", "bertingkat", "terakhir"]
   },
   "shots": [
-    { "id": "01", "start": 0.0,  "end": 7.0,   "top_label": "Bendungan Raksasa",       "label_role": "key" },
-    { "id": "02", "start": 7.0,  "end": 14.0,  "top_label": "Arus Sungai Deras",       "label_role": "warn" },
-    { "id": "03", "start": 14.0, "end": 21.8,  "top_label": "Terowongan Pengalih 10%", "label_role": "solve" },
-    { "id": "04", "start": 21.8, "end": 42.5,  "top_label": "Bentuk Busur Panah 35%",  "label_role": "key" },
-    { "id": "05", "start": 42.5, "end": 60.2,  "top_label": "Kunci Bedrock 65%",       "label_role": "tech" },
-    { "id": "06", "start": 60.2, "end": 78.5,  "top_label": "Spillway & Turbin 85%",   "label_role": "warn" },
-    { "id": "07", "start": 78.5, "end": 99.24, "top_label": "Bendungan Jadi 100%",     "label_role": "solve" }
+    { "id": "01", "start": 0.0,  "end": 7.0 },
+    { "id": "02", "start": 7.0,  "end": 14.0 },
+    { "id": "03", "start": 14.0, "end": 21.8 },
+    { "id": "04", "start": 21.8, "end": 42.5 },
+    { "id": "05", "start": 42.5, "end": 60.2 },
+    { "id": "06", "start": 60.2, "end": 78.5 },
+    { "id": "07", "start": 78.5, "end": 99.24 }
+  ],
+  "callouts": [
+    { "start": 0.0,  "end": 3.0,  "text": "Bendungan Raksasa",    "role": "key" },
+    { "start": 3.8,  "end": 6.8,  "text": "Salah Hitung: Jebol!", "role": "warn" },
+    { "start": 7.2,  "end": 11.2, "text": "Arus Sungai Deras",    "role": "warn" },
+    { "start": 11.4, "end": 13.8, "text": "Beton Hanyut!",        "role": "warn" },
+    { "start": 14.2, "end": 17.6, "text": "Terowongan Pengalih",  "role": "tech" },
+    { "start": 17.8, "end": 19.8, "text": "Dasar Kering Total",   "role": "solve" },
+    { "start": 20.0, "end": 21.6, "text": "Progres 10%",          "role": "solve" },
+    { "start": 22.0, "end": 29.8, "text": "Tembok Lurus Tipis",   "role": "warn" },
+    { "start": 30.6, "end": 35.8, "text": "Bentuk Busur Panah",   "role": "key" },
+    { "start": 36.0, "end": 40.8, "text": "Bawah Lebih Tebal",    "role": "tech" },
+    { "start": 41.0, "end": 42.4, "text": "Progres 35%",          "role": "solve" },
+    { "start": 42.8, "end": 50.2, "text": "Rembesan Bawah!",      "role": "warn" },
+    { "start": 50.6, "end": 58.6, "text": "Kunci Bedrock & Grout","role": "tech" },
+    { "start": 58.8, "end": 60.1, "text": "Progres 65%",          "role": "solve" },
+    { "start": 60.6, "end": 66.8, "text": "Hujan Ekstrem!",       "role": "warn" },
+    { "start": 67.2, "end": 76.8, "text": "Spillway & Turbin",    "role": "tech" },
+    { "start": 77.0, "end": 78.4, "text": "Progres 85%",          "role": "solve" },
+    { "start": 78.8, "end": 83.2, "text": "Tutup Terowongan",     "role": "key" },
+    { "start": 83.6, "end": 88.8, "text": "Waduk Penuh & Listrik","role": "tech" },
+    { "start": 89.2, "end": 92.2, "text": "Selesai 100%!",        "role": "solve" }
   ]
 }

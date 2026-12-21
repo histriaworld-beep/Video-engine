@@ -1,0 +1,1728 @@
+{
+  "duration": 99.239,
+  "language": "id",
+  "words": [
+    {
+      "word": "Mau",
+      "start": 0.0,
+      "end": 0.2,
+      "frame_start_30": 0,
+      "frame_end_30": 6
+    },
+    {
+      "word": "bikin",
+      "start": 0.2,
+      "end": 0.48,
+      "frame_start_30": 6,
+      "frame_end_30": 14
+    },
+    {
+      "word": "bendungan",
+      "start": 0.48,
+      "end": 0.86,
+      "frame_start_30": 14,
+      "frame_end_30": 26
+    },
+    {
+      "word": "raksasa",
+      "start": 0.86,
+      "end": 1.22,
+      "frame_start_30": 26,
+      "frame_end_30": 37
+    },
+    {
+      "word": "penahan",
+      "start": 1.22,
+      "end": 1.58,
+      "frame_start_30": 37,
+      "frame_end_30": 47
+    },
+    {
+      "word": "juta",
+      "start": 1.58,
+      "end": 1.9,
+      "frame_start_30": 47,
+      "frame_end_30": 57
+    },
+    {
+      "word": "anton",
+      "start": 1.9,
+      "end": 2.2,
+      "frame_start_30": 57,
+      "frame_end_30": 66
+    },
+    {
+      "word": "air",
+      "start": 2.2,
+      "end": 2.4,
+      "frame_start_30": 66,
+      "frame_end_30": 72
+    },
+    {
+      "word": "sungai?",
+      "start": 2.4,
+      "end": 2.88,
+      "frame_start_30": 72,
+      "frame_end_30": 86
+    },
+    {
+      "word": "Selamat!",
+      "start": 3.32,
+      "end": 3.8,
+      "frame_start_30": 100,
+      "frame_end_30": 114
+    },
+    {
+      "word": "Satu",
+      "start": 4.22,
+      "end": 4.46,
+      "frame_start_30": 127,
+      "frame_end_30": 134
+    },
+    {
+      "word": "salah",
+      "start": 4.46,
+      "end": 4.64,
+      "frame_start_30": 134,
+      "frame_end_30": 139
+    },
+    {
+      "word": "hitung",
+      "start": 4.64,
+      "end": 4.88,
+      "frame_start_30": 139,
+      "frame_end_30": 146
+    },
+    {
+      "word": "saja",
+      "start": 4.88,
+      "end": 5.16,
+      "frame_start_30": 146,
+      "frame_end_30": 155
+    },
+    {
+      "word": "bisa",
+      "start": 5.16,
+      "end": 5.46,
+      "frame_start_30": 155,
+      "frame_end_30": 164
+    },
+    {
+      "word": "langsung",
+      "start": 5.46,
+      "end": 5.8,
+      "frame_start_30": 164,
+      "frame_end_30": 174
+    },
+    {
+      "word": "jebol!",
+      "start": 5.8,
+      "end": 6.24,
+      "frame_start_30": 174,
+      "frame_end_30": 187
+    },
+    {
+      "word": "Pertama,",
+      "start": 6.8,
+      "end": 7.22,
+      "frame_start_30": 204,
+      "frame_end_30": 217
+    },
+    {
+      "word": "kamu",
+      "start": 7.6,
+      "end": 7.78,
+      "frame_start_30": 228,
+      "frame_end_30": 233
+    },
+    {
+      "word": "nggak",
+      "start": 7.78,
+      "end": 7.96,
+      "frame_start_30": 233,
+      "frame_end_30": 239
+    },
+    {
+      "word": "mungkin",
+      "start": 7.96,
+      "end": 8.34,
+      "frame_start_30": 239,
+      "frame_end_30": 250
+    },
+    {
+      "word": "mengecor",
+      "start": 8.34,
+      "end": 8.72,
+      "frame_start_30": 250,
+      "frame_end_30": 262
+    },
+    {
+      "word": "beton",
+      "start": 8.72,
+      "end": 9.06,
+      "frame_start_30": 262,
+      "frame_end_30": 272
+    },
+    {
+      "word": "di",
+      "start": 9.06,
+      "end": 9.22,
+      "frame_start_30": 272,
+      "frame_end_30": 277
+    },
+    {
+      "word": "tengah",
+      "start": 9.22,
+      "end": 9.4,
+      "frame_start_30": 277,
+      "frame_end_30": 282
+    },
+    {
+      "word": "sungai",
+      "start": 9.4,
+      "end": 9.74,
+      "frame_start_30": 282,
+      "frame_end_30": 292
+    },
+    {
+      "word": "yang",
+      "start": 9.74,
+      "end": 9.88,
+      "frame_start_30": 292,
+      "frame_end_30": 296
+    },
+    {
+      "word": "masih",
+      "start": 9.88,
+      "end": 10.2,
+      "frame_start_30": 296,
+      "frame_end_30": 306
+    },
+    {
+      "word": "mengalir",
+      "start": 10.2,
+      "end": 10.56,
+      "frame_start_30": 306,
+      "frame_end_30": 317
+    },
+    {
+      "word": "deras.",
+      "start": 10.56,
+      "end": 11.02,
+      "frame_start_30": 317,
+      "frame_end_30": 331
+    },
+    {
+      "word": "Adukannya",
+      "start": 11.24,
+      "end": 11.7,
+      "frame_start_30": 337,
+      "frame_end_30": 351
+    },
+    {
+      "word": "pasti",
+      "start": 11.7,
+      "end": 12.18,
+      "frame_start_30": 351,
+      "frame_end_30": 365
+    },
+    {
+      "word": "langsung",
+      "start": 12.18,
+      "end": 12.52,
+      "frame_start_30": 365,
+      "frame_end_30": 376
+    },
+    {
+      "word": "hanjut.",
+      "start": 12.52,
+      "end": 12.8,
+      "frame_start_30": 376,
+      "frame_end_30": 384
+    },
+    {
+      "word": "Jadi",
+      "start": 13.1,
+      "end": 13.42,
+      "frame_start_30": 393,
+      "frame_end_30": 403
+    },
+    {
+      "word": "kamu",
+      "start": 13.42,
+      "end": 13.82,
+      "frame_start_30": 403,
+      "frame_end_30": 415
+    },
+    {
+      "word": "buat",
+      "start": 13.82,
+      "end": 14.1,
+      "frame_start_30": 415,
+      "frame_end_30": 423
+    },
+    {
+      "word": "dulu",
+      "start": 14.1,
+      "end": 14.38,
+      "frame_start_30": 423,
+      "frame_end_30": 431
+    },
+    {
+      "word": "terowongan",
+      "start": 14.38,
+      "end": 14.84,
+      "frame_start_30": 431,
+      "frame_end_30": 445
+    },
+    {
+      "word": "pengalih",
+      "start": 14.84,
+      "end": 15.24,
+      "frame_start_30": 445,
+      "frame_end_30": 457
+    },
+    {
+      "word": "di",
+      "start": 15.24,
+      "end": 15.38,
+      "frame_start_30": 457,
+      "frame_end_30": 461
+    },
+    {
+      "word": "sisi",
+      "start": 15.38,
+      "end": 15.56,
+      "frame_start_30": 461,
+      "frame_end_30": 467
+    },
+    {
+      "word": "bukit",
+      "start": 15.56,
+      "end": 15.96,
+      "frame_start_30": 467,
+      "frame_end_30": 479
+    },
+    {
+      "word": "buat",
+      "start": 15.96,
+      "end": 16.3,
+      "frame_start_30": 479,
+      "frame_end_30": 489
+    },
+    {
+      "word": "membelokan",
+      "start": 16.3,
+      "end": 16.84,
+      "frame_start_30": 489,
+      "frame_end_30": 505
+    },
+    {
+      "word": "air",
+      "start": 16.84,
+      "end": 16.98,
+      "frame_start_30": 505,
+      "frame_end_30": 509
+    },
+    {
+      "word": "sementara.",
+      "start": 16.98,
+      "end": 17.54,
+      "frame_start_30": 509,
+      "frame_end_30": 526
+    },
+    {
+      "word": "Sampai",
+      "start": 17.74,
+      "end": 18.32,
+      "frame_start_30": 532,
+      "frame_end_30": 550
+    },
+    {
+      "word": "dasar",
+      "start": 18.32,
+      "end": 18.6,
+      "frame_start_30": 550,
+      "frame_end_30": 558
+    },
+    {
+      "word": "sungai",
+      "start": 18.6,
+      "end": 18.92,
+      "frame_start_30": 558,
+      "frame_end_30": 568
+    },
+    {
+      "word": "kering",
+      "start": 18.92,
+      "end": 19.32,
+      "frame_start_30": 568,
+      "frame_end_30": 580
+    },
+    {
+      "word": "total.",
+      "start": 19.32,
+      "end": 19.54,
+      "frame_start_30": 580,
+      "frame_end_30": 586
+    },
+    {
+      "word": "Progress",
+      "start": 20.08,
+      "end": 20.36,
+      "frame_start_30": 602,
+      "frame_end_30": 611
+    },
+    {
+      "word": "10",
+      "start": 20.36,
+      "end": 20.84,
+      "frame_start_30": 611,
+      "frame_end_30": 625
+    },
+    {
+      "word": "%!",
+      "start": 20.84,
+      "end": 21.14,
+      "frame_start_30": 625,
+      "frame_end_30": 634
+    },
+    {
+      "word": "Masalahnya,",
+      "start": 21.74,
+      "end": 22.34,
+      "frame_start_30": 652,
+      "frame_end_30": 670
+    },
+    {
+      "word": "kalau",
+      "start": 22.64,
+      "end": 22.78,
+      "frame_start_30": 679,
+      "frame_end_30": 683
+    },
+    {
+      "word": "kamu",
+      "start": 22.78,
+      "end": 23.06,
+      "frame_start_30": 683,
+      "frame_end_30": 692
+    },
+    {
+      "word": "cuma",
+      "start": 23.06,
+      "end": 23.28,
+      "frame_start_30": 692,
+      "frame_end_30": 698
+    },
+    {
+      "word": "membangun",
+      "start": 23.28,
+      "end": 23.7,
+      "frame_start_30": 698,
+      "frame_end_30": 711
+    },
+    {
+      "word": "tembok",
+      "start": 23.7,
+      "end": 24.02,
+      "frame_start_30": 711,
+      "frame_end_30": 721
+    },
+    {
+      "word": "beton",
+      "start": 24.02,
+      "end": 24.32,
+      "frame_start_30": 721,
+      "frame_end_30": 730
+    },
+    {
+      "word": "lurus",
+      "start": 24.32,
+      "end": 24.62,
+      "frame_start_30": 730,
+      "frame_end_30": 739
+    },
+    {
+      "word": "tipis,",
+      "start": 24.62,
+      "end": 25.14,
+      "frame_start_30": 739,
+      "frame_end_30": 754
+    },
+    {
+      "word": "dorongan",
+      "start": 25.38,
+      "end": 25.72,
+      "frame_start_30": 761,
+      "frame_end_30": 772
+    },
+    {
+      "word": "air",
+      "start": 25.72,
+      "end": 25.9,
+      "frame_start_30": 772,
+      "frame_end_30": 777
+    },
+    {
+      "word": "yang",
+      "start": 25.9,
+      "end": 26.08,
+      "frame_start_30": 777,
+      "frame_end_30": 782
+    },
+    {
+      "word": "makin",
+      "start": 26.08,
+      "end": 26.34,
+      "frame_start_30": 782,
+      "frame_end_30": 790
+    },
+    {
+      "word": "tinggi",
+      "start": 26.34,
+      "end": 26.72,
+      "frame_start_30": 790,
+      "frame_end_30": 802
+    },
+    {
+      "word": "bakal",
+      "start": 26.72,
+      "end": 27.06,
+      "frame_start_30": 802,
+      "frame_end_30": 812
+    },
+    {
+      "word": "dengan",
+      "start": 27.06,
+      "end": 27.24,
+      "frame_start_30": 812,
+      "frame_end_30": 817
+    },
+    {
+      "word": "mudah",
+      "start": 27.24,
+      "end": 27.76,
+      "frame_start_30": 817,
+      "frame_end_30": 833
+    },
+    {
+      "word": "mendorong",
+      "start": 27.76,
+      "end": 28.24,
+      "frame_start_30": 833,
+      "frame_end_30": 847
+    },
+    {
+      "word": "dan",
+      "start": 28.24,
+      "end": 28.42,
+      "frame_start_30": 847,
+      "frame_end_30": 853
+    },
+    {
+      "word": "meretakkan",
+      "start": 28.42,
+      "end": 29.04,
+      "frame_start_30": 853,
+      "frame_end_30": 871
+    },
+    {
+      "word": "dindingnya.",
+      "start": 29.04,
+      "end": 29.5,
+      "frame_start_30": 871,
+      "frame_end_30": 885
+    },
+    {
+      "word": "Jadi,",
+      "start": 29.5,
+      "end": 30.12,
+      "frame_start_30": 885,
+      "frame_end_30": 904
+    },
+    {
+      "word": "kamu",
+      "start": 30.36,
+      "end": 30.52,
+      "frame_start_30": 911,
+      "frame_end_30": 916
+    },
+    {
+      "word": "bentuk",
+      "start": 30.52,
+      "end": 30.84,
+      "frame_start_30": 916,
+      "frame_end_30": 925
+    },
+    {
+      "word": "dindingnya",
+      "start": 30.84,
+      "end": 31.26,
+      "frame_start_30": 925,
+      "frame_end_30": 938
+    },
+    {
+      "word": "melengkung",
+      "start": 31.26,
+      "end": 31.72,
+      "frame_start_30": 938,
+      "frame_end_30": 952
+    },
+    {
+      "word": "ke",
+      "start": 31.72,
+      "end": 31.88,
+      "frame_start_30": 952,
+      "frame_end_30": 956
+    },
+    {
+      "word": "arah",
+      "start": 31.88,
+      "end": 32.16,
+      "frame_start_30": 956,
+      "frame_end_30": 965
+    },
+    {
+      "word": "air",
+      "start": 32.16,
+      "end": 32.34,
+      "frame_start_30": 965,
+      "frame_end_30": 970
+    },
+    {
+      "word": "seperti",
+      "start": 32.34,
+      "end": 32.64,
+      "frame_start_30": 970,
+      "frame_end_30": 979
+    },
+    {
+      "word": "busur",
+      "start": 32.64,
+      "end": 33.06,
+      "frame_start_30": 979,
+      "frame_end_30": 992
+    },
+    {
+      "word": "panah,",
+      "start": 33.06,
+      "end": 33.48,
+      "frame_start_30": 992,
+      "frame_end_30": 1004
+    },
+    {
+      "word": "dengan",
+      "start": 33.64,
+      "end": 33.82,
+      "frame_start_30": 1009,
+      "frame_end_30": 1015
+    },
+    {
+      "word": "bagian",
+      "start": 33.82,
+      "end": 34.18,
+      "frame_start_30": 1015,
+      "frame_end_30": 1025
+    },
+    {
+      "word": "bawah",
+      "start": 34.18,
+      "end": 34.56,
+      "frame_start_30": 1025,
+      "frame_end_30": 1037
+    },
+    {
+      "word": "jauh",
+      "start": 34.56,
+      "end": 35.04,
+      "frame_start_30": 1037,
+      "frame_end_30": 1051
+    },
+    {
+      "word": "lebih",
+      "start": 35.04,
+      "end": 35.22,
+      "frame_start_30": 1051,
+      "frame_end_30": 1057
+    },
+    {
+      "word": "tebal",
+      "start": 35.22,
+      "end": 35.54,
+      "frame_start_30": 1057,
+      "frame_end_30": 1066
+    },
+    {
+      "word": "daripada",
+      "start": 35.54,
+      "end": 35.86,
+      "frame_start_30": 1066,
+      "frame_end_30": 1076
+    },
+    {
+      "word": "atasnya,",
+      "start": 35.86,
+      "end": 36.42,
+      "frame_start_30": 1076,
+      "frame_end_30": 1093
+    },
+    {
+      "word": "supaya",
+      "start": 36.66,
+      "end": 37.04,
+      "frame_start_30": 1100,
+      "frame_end_30": 1111
+    },
+    {
+      "word": "tekanan",
+      "start": 37.04,
+      "end": 37.42,
+      "frame_start_30": 1111,
+      "frame_end_30": 1123
+    },
+    {
+      "word": "air",
+      "start": 37.42,
+      "end": 37.62,
+      "frame_start_30": 1123,
+      "frame_end_30": 1129
+    },
+    {
+      "word": "disalurkan",
+      "start": 37.62,
+      "end": 38.18,
+      "frame_start_30": 1129,
+      "frame_end_30": 1145
+    },
+    {
+      "word": "kuat",
+      "start": 38.18,
+      "end": 38.62,
+      "frame_start_30": 1145,
+      "frame_end_30": 1159
+    },
+    {
+      "word": "ke",
+      "start": 38.62,
+      "end": 38.74,
+      "frame_start_30": 1159,
+      "frame_end_30": 1162
+    },
+    {
+      "word": "dinding",
+      "start": 38.74,
+      "end": 38.94,
+      "frame_start_30": 1162,
+      "frame_end_30": 1168
+    },
+    {
+      "word": "batu",
+      "start": 38.94,
+      "end": 39.34,
+      "frame_start_30": 1168,
+      "frame_end_30": 1180
+    },
+    {
+      "word": "di",
+      "start": 39.34,
+      "end": 39.52,
+      "frame_start_30": 1180,
+      "frame_end_30": 1186
+    },
+    {
+      "word": "kiri",
+      "start": 39.52,
+      "end": 39.78,
+      "frame_start_30": 1186,
+      "frame_end_30": 1193
+    },
+    {
+      "word": "kanan",
+      "start": 39.78,
+      "end": 40.06,
+      "frame_start_30": 1193,
+      "frame_end_30": 1202
+    },
+    {
+      "word": "lembah.",
+      "start": 40.06,
+      "end": 40.38,
+      "frame_start_30": 1202,
+      "frame_end_30": 1211
+    },
+    {
+      "word": "Naik",
+      "start": 40.76,
+      "end": 41.06,
+      "frame_start_30": 1223,
+      "frame_end_30": 1232
+    },
+    {
+      "word": "ke",
+      "start": 41.06,
+      "end": 41.2,
+      "frame_start_30": 1232,
+      "frame_end_30": 1236
+    },
+    {
+      "word": "35%.",
+      "start": 41.2,
+      "end": 42.14,
+      "frame_start_30": 1236,
+      "frame_end_30": 1264
+    },
+    {
+      "word": "Tapi,",
+      "start": 42.14,
+      "end": 43.06,
+      "frame_start_30": 1264,
+      "frame_end_30": 1292
+    },
+    {
+      "word": "air",
+      "start": 43.36,
+      "end": 43.52,
+      "frame_start_30": 1301,
+      "frame_end_30": 1306
+    },
+    {
+      "word": "yang",
+      "start": 43.52,
+      "end": 43.68,
+      "frame_start_30": 1306,
+      "frame_end_30": 1310
+    },
+    {
+      "word": "sangat",
+      "start": 43.68,
+      "end": 43.9,
+      "frame_start_30": 1310,
+      "frame_end_30": 1317
+    },
+    {
+      "word": "dalam",
+      "start": 43.9,
+      "end": 44.28,
+      "frame_start_30": 1317,
+      "frame_end_30": 1328
+    },
+    {
+      "word": "tetap",
+      "start": 44.28,
+      "end": 44.78,
+      "frame_start_30": 1328,
+      "frame_end_30": 1343
+    },
+    {
+      "word": "bisa",
+      "start": 44.78,
+      "end": 44.92,
+      "frame_start_30": 1343,
+      "frame_end_30": 1348
+    },
+    {
+      "word": "merembes",
+      "start": 44.92,
+      "end": 45.32,
+      "frame_start_30": 1348,
+      "frame_end_30": 1360
+    },
+    {
+      "word": "masuk",
+      "start": 45.32,
+      "end": 45.68,
+      "frame_start_30": 1360,
+      "frame_end_30": 1370
+    },
+    {
+      "word": "lewat",
+      "start": 45.68,
+      "end": 45.98,
+      "frame_start_30": 1370,
+      "frame_end_30": 1379
+    },
+    {
+      "word": "celah",
+      "start": 45.98,
+      "end": 46.18,
+      "frame_start_30": 1379,
+      "frame_end_30": 1385
+    },
+    {
+      "word": "tanah",
+      "start": 46.18,
+      "end": 46.56,
+      "frame_start_30": 1385,
+      "frame_end_30": 1397
+    },
+    {
+      "word": "di",
+      "start": 46.56,
+      "end": 46.7,
+      "frame_start_30": 1397,
+      "frame_end_30": 1401
+    },
+    {
+      "word": "bawah",
+      "start": 46.7,
+      "end": 46.9,
+      "frame_start_30": 1401,
+      "frame_end_30": 1407
+    },
+    {
+      "word": "pondasi",
+      "start": 46.9,
+      "end": 47.36,
+      "frame_start_30": 1407,
+      "frame_end_30": 1421
+    },
+    {
+      "word": "dan",
+      "start": 47.36,
+      "end": 47.74,
+      "frame_start_30": 1421,
+      "frame_end_30": 1432
+    },
+    {
+      "word": "mengangkat",
+      "start": 47.74,
+      "end": 48.24,
+      "frame_start_30": 1432,
+      "frame_end_30": 1447
+    },
+    {
+      "word": "bendungan",
+      "start": 48.24,
+      "end": 48.74,
+      "frame_start_30": 1447,
+      "frame_end_30": 1462
+    },
+    {
+      "word": "dari",
+      "start": 48.74,
+      "end": 48.9,
+      "frame_start_30": 1462,
+      "frame_end_30": 1467
+    },
+    {
+      "word": "bawah.",
+      "start": 48.9,
+      "end": 49.3,
+      "frame_start_30": 1467,
+      "frame_end_30": 1479
+    },
+    {
+      "word": "Akhirnya,",
+      "start": 49.58,
+      "end": 50.08,
+      "frame_start_30": 1487,
+      "frame_end_30": 1502
+    },
+    {
+      "word": "kamu",
+      "start": 50.3,
+      "end": 50.42,
+      "frame_start_30": 1509,
+      "frame_end_30": 1513
+    },
+    {
+      "word": "gali",
+      "start": 50.42,
+      "end": 50.7,
+      "frame_start_30": 1513,
+      "frame_end_30": 1521
+    },
+    {
+      "word": "fondasi",
+      "start": 50.7,
+      "end": 51.22,
+      "frame_start_30": 1521,
+      "frame_end_30": 1537
+    },
+    {
+      "word": "sampai",
+      "start": 51.22,
+      "end": 51.66,
+      "frame_start_30": 1537,
+      "frame_end_30": 1550
+    },
+    {
+      "word": "mengunci",
+      "start": 51.66,
+      "end": 52.18,
+      "frame_start_30": 1550,
+      "frame_end_30": 1565
+    },
+    {
+      "word": "ke",
+      "start": 52.18,
+      "end": 52.34,
+      "frame_start_30": 1565,
+      "frame_end_30": 1570
+    },
+    {
+      "word": "lapisan",
+      "start": 52.34,
+      "end": 52.6,
+      "frame_start_30": 1570,
+      "frame_end_30": 1578
+    },
+    {
+      "word": "batu",
+      "start": 52.6,
+      "end": 52.92,
+      "frame_start_30": 1578,
+      "frame_end_30": 1588
+    },
+    {
+      "word": "dasar",
+      "start": 52.92,
+      "end": 53.22,
+      "frame_start_30": 1588,
+      "frame_end_30": 1597
+    },
+    {
+      "word": "yang",
+      "start": 53.22,
+      "end": 53.36,
+      "frame_start_30": 1597,
+      "frame_end_30": 1601
+    },
+    {
+      "word": "keras,",
+      "start": 53.36,
+      "end": 53.7,
+      "frame_start_30": 1601,
+      "frame_end_30": 1611
+    },
+    {
+      "word": "lalu",
+      "start": 54.04,
+      "end": 54.26,
+      "frame_start_30": 1621,
+      "frame_end_30": 1628
+    },
+    {
+      "word": "suntikan",
+      "start": 54.26,
+      "end": 54.64,
+      "frame_start_30": 1628,
+      "frame_end_30": 1639
+    },
+    {
+      "word": "semen",
+      "start": 54.64,
+      "end": 54.98,
+      "frame_start_30": 1639,
+      "frame_end_30": 1649
+    },
+    {
+      "word": "cair",
+      "start": 54.98,
+      "end": 55.26,
+      "frame_start_30": 1649,
+      "frame_end_30": 1658
+    },
+    {
+      "word": "bertekanan",
+      "start": 55.26,
+      "end": 55.68,
+      "frame_start_30": 1658,
+      "frame_end_30": 1670
+    },
+    {
+      "word": "tinggi",
+      "start": 55.68,
+      "end": 56.14,
+      "frame_start_30": 1670,
+      "frame_end_30": 1684
+    },
+    {
+      "word": "ke",
+      "start": 56.14,
+      "end": 56.22,
+      "frame_start_30": 1684,
+      "frame_end_30": 1687
+    },
+    {
+      "word": "dalam",
+      "start": 56.22,
+      "end": 56.44,
+      "frame_start_30": 1687,
+      "frame_end_30": 1693
+    },
+    {
+      "word": "pori",
+      "start": 56.44,
+      "end": 56.68,
+      "frame_start_30": 1693,
+      "frame_end_30": 1700
+    },
+    {
+      "word": "-porinya",
+      "start": 56.68,
+      "end": 57.04,
+      "frame_start_30": 1700,
+      "frame_end_30": 1711
+    },
+    {
+      "word": "sampai",
+      "start": 57.04,
+      "end": 57.6,
+      "frame_start_30": 1711,
+      "frame_end_30": 1728
+    },
+    {
+      "word": "kedap",
+      "start": 57.6,
+      "end": 57.94,
+      "frame_start_30": 1728,
+      "frame_end_30": 1738
+    },
+    {
+      "word": "air.",
+      "start": 57.94,
+      "end": 58.2,
+      "frame_start_30": 1738,
+      "frame_end_30": 1746
+    },
+    {
+      "word": "Jadi,",
+      "start": 58.2,
+      "end": 58.8,
+      "frame_start_30": 1746,
+      "frame_end_30": 1764
+    },
+    {
+      "word": "65%.",
+      "start": 59.08,
+      "end": 59.94,
+      "frame_start_30": 1772,
+      "frame_end_30": 1798
+    },
+    {
+      "word": "Masalahnya,",
+      "start": 60.44,
+      "end": 61.12,
+      "frame_start_30": 1813,
+      "frame_end_30": 1834
+    },
+    {
+      "word": "pas",
+      "start": 61.38,
+      "end": 61.52,
+      "frame_start_30": 1841,
+      "frame_end_30": 1846
+    },
+    {
+      "word": "musim",
+      "start": 61.52,
+      "end": 61.76,
+      "frame_start_30": 1846,
+      "frame_end_30": 1853
+    },
+    {
+      "word": "hujan",
+      "start": 61.76,
+      "end": 62.04,
+      "frame_start_30": 1853,
+      "frame_end_30": 1861
+    },
+    {
+      "word": "ekstrim",
+      "start": 62.04,
+      "end": 62.34,
+      "frame_start_30": 1861,
+      "frame_end_30": 1870
+    },
+    {
+      "word": "datang,",
+      "start": 62.34,
+      "end": 62.84,
+      "frame_start_30": 1870,
+      "frame_end_30": 1885
+    },
+    {
+      "word": "air",
+      "start": 63.1,
+      "end": 63.24,
+      "frame_start_30": 1893,
+      "frame_end_30": 1897
+    },
+    {
+      "word": "bisa",
+      "start": 63.24,
+      "end": 63.52,
+      "frame_start_30": 1897,
+      "frame_end_30": 1906
+    },
+    {
+      "word": "penuh",
+      "start": 63.52,
+      "end": 63.98,
+      "frame_start_30": 1906,
+      "frame_end_30": 1919
+    },
+    {
+      "word": "meluber",
+      "start": 63.98,
+      "end": 64.4,
+      "frame_start_30": 1919,
+      "frame_end_30": 1932
+    },
+    {
+      "word": "melewati",
+      "start": 64.4,
+      "end": 64.84,
+      "frame_start_30": 1932,
+      "frame_end_30": 1945
+    },
+    {
+      "word": "puncak",
+      "start": 64.84,
+      "end": 65.16,
+      "frame_start_30": 1945,
+      "frame_end_30": 1955
+    },
+    {
+      "word": "bendungan",
+      "start": 65.16,
+      "end": 65.7,
+      "frame_start_30": 1955,
+      "frame_end_30": 1971
+    },
+    {
+      "word": "dan",
+      "start": 65.7,
+      "end": 65.9,
+      "frame_start_30": 1971,
+      "frame_end_30": 1977
+    },
+    {
+      "word": "merusak",
+      "start": 65.9,
+      "end": 66.42,
+      "frame_start_30": 1977,
+      "frame_end_30": 1993
+    },
+    {
+      "word": "strukturnya.",
+      "start": 66.42,
+      "end": 67.0,
+      "frame_start_30": 1993,
+      "frame_end_30": 2010
+    },
+    {
+      "word": "Jadi,",
+      "start": 67.24,
+      "end": 67.56,
+      "frame_start_30": 2017,
+      "frame_end_30": 2027
+    },
+    {
+      "word": "kamu",
+      "start": 67.82,
+      "end": 67.92,
+      "frame_start_30": 2035,
+      "frame_end_30": 2038
+    },
+    {
+      "word": "bangun",
+      "start": 67.92,
+      "end": 68.36,
+      "frame_start_30": 2038,
+      "frame_end_30": 2051
+    },
+    {
+      "word": "pintu",
+      "start": 68.36,
+      "end": 68.64,
+      "frame_start_30": 2051,
+      "frame_end_30": 2059
+    },
+    {
+      "word": "air",
+      "start": 68.64,
+      "end": 68.76,
+      "frame_start_30": 2059,
+      "frame_end_30": 2063
+    },
+    {
+      "word": "otomatis",
+      "start": 68.76,
+      "end": 69.46,
+      "frame_start_30": 2063,
+      "frame_end_30": 2084
+    },
+    {
+      "word": "dan",
+      "start": 69.46,
+      "end": 69.64,
+      "frame_start_30": 2084,
+      "frame_end_30": 2089
+    },
+    {
+      "word": "saluran",
+      "start": 69.64,
+      "end": 69.96,
+      "frame_start_30": 2089,
+      "frame_end_30": 2099
+    },
+    {
+      "word": "pelimpah",
+      "start": 69.96,
+      "end": 70.46,
+      "frame_start_30": 2099,
+      "frame_end_30": 2114
+    },
+    {
+      "word": "bertangga",
+      "start": 70.46,
+      "end": 71.02,
+      "frame_start_30": 2114,
+      "frame_end_30": 2131
+    },
+    {
+      "word": "di",
+      "start": 71.02,
+      "end": 71.16,
+      "frame_start_30": 2131,
+      "frame_end_30": 2135
+    },
+    {
+      "word": "sisinya,",
+      "start": 71.16,
+      "end": 71.54,
+      "frame_start_30": 2135,
+      "frame_end_30": 2146
+    },
+    {
+      "word": "biar",
+      "start": 71.8,
+      "end": 72.04,
+      "frame_start_30": 2154,
+      "frame_end_30": 2161
+    },
+    {
+      "word": "kelebihan",
+      "start": 72.04,
+      "end": 72.46,
+      "frame_start_30": 2161,
+      "frame_end_30": 2174
+    },
+    {
+      "word": "air",
+      "start": 72.46,
+      "end": 72.66,
+      "frame_start_30": 2174,
+      "frame_end_30": 2180
+    },
+    {
+      "word": "keluar",
+      "start": 72.66,
+      "end": 72.96,
+      "frame_start_30": 2180,
+      "frame_end_30": 2189
+    },
+    {
+      "word": "terkendali",
+      "start": 72.96,
+      "end": 73.58,
+      "frame_start_30": 2189,
+      "frame_end_30": 2207
+    },
+    {
+      "word": "sambil",
+      "start": 73.58,
+      "end": 74.22,
+      "frame_start_30": 2207,
+      "frame_end_30": 2227
+    },
+    {
+      "word": "memutar",
+      "start": 74.22,
+      "end": 74.54,
+      "frame_start_30": 2227,
+      "frame_end_30": 2236
+    },
+    {
+      "word": "turbin",
+      "start": 74.54,
+      "end": 74.92,
+      "frame_start_30": 2236,
+      "frame_end_30": 2248
+    },
+    {
+      "word": "listrik",
+      "start": 74.92,
+      "end": 75.26,
+      "frame_start_30": 2248,
+      "frame_end_30": 2258
+    },
+    {
+      "word": "raksasa",
+      "start": 75.26,
+      "end": 75.78,
+      "frame_start_30": 2258,
+      "frame_end_30": 2273
+    },
+    {
+      "word": "di",
+      "start": 75.78,
+      "end": 75.96,
+      "frame_start_30": 2273,
+      "frame_end_30": 2279
+    },
+    {
+      "word": "dalamnya.",
+      "start": 75.96,
+      "end": 76.4,
+      "frame_start_30": 2279,
+      "frame_end_30": 2292
+    },
+    {
+      "word": "Langsung,",
+      "start": 76.64,
+      "end": 77.08,
+      "frame_start_30": 2299,
+      "frame_end_30": 2312
+    },
+    {
+      "word": "85%.",
+      "start": 77.2,
+      "end": 78.56,
+      "frame_start_30": 2316,
+      "frame_end_30": 2357
+    },
+    {
+      "word": "Terakhir,",
+      "start": 78.56,
+      "end": 79.28,
+      "frame_start_30": 2357,
+      "frame_end_30": 2378
+    },
+    {
+      "word": "tutup",
+      "start": 79.56,
+      "end": 79.82,
+      "frame_start_30": 2387,
+      "frame_end_30": 2395
+    },
+    {
+      "word": "trawangan",
+      "start": 79.82,
+      "end": 80.16,
+      "frame_start_30": 2395,
+      "frame_end_30": 2405
+    },
+    {
+      "word": "pengalihnya,",
+      "start": 80.16,
+      "end": 80.8,
+      "frame_start_30": 2405,
+      "frame_end_30": 2424
+    },
+    {
+      "word": "biarkan",
+      "start": 81.04,
+      "end": 81.38,
+      "frame_start_30": 2431,
+      "frame_end_30": 2441
+    },
+    {
+      "word": "waduk",
+      "start": 81.38,
+      "end": 81.76,
+      "frame_start_30": 2441,
+      "frame_end_30": 2453
+    },
+    {
+      "word": "perlahan",
+      "start": 81.76,
+      "end": 82.24,
+      "frame_start_30": 2453,
+      "frame_end_30": 2467
+    },
+    {
+      "word": "terisi",
+      "start": 82.24,
+      "end": 82.48,
+      "frame_start_30": 2467,
+      "frame_end_30": 2474
+    },
+    {
+      "word": "penuh",
+      "start": 82.48,
+      "end": 82.9,
+      "frame_start_30": 2474,
+      "frame_end_30": 2487
+    },
+    {
+      "word": "sampai",
+      "start": 82.9,
+      "end": 83.32,
+      "frame_start_30": 2487,
+      "frame_end_30": 2500
+    },
+    {
+      "word": "permukaan",
+      "start": 83.32,
+      "end": 83.92,
+      "frame_start_30": 2500,
+      "frame_end_30": 2518
+    },
+    {
+      "word": "air",
+      "start": 83.92,
+      "end": 84.08,
+      "frame_start_30": 2518,
+      "frame_end_30": 2522
+    },
+    {
+      "word": "biru",
+      "start": 84.08,
+      "end": 84.34,
+      "frame_start_30": 2522,
+      "frame_end_30": 2530
+    },
+    {
+      "word": "tenang",
+      "start": 84.34,
+      "end": 84.74,
+      "frame_start_30": 2530,
+      "frame_end_30": 2542
+    },
+    {
+      "word": "dan",
+      "start": 84.74,
+      "end": 85.08,
+      "frame_start_30": 2542,
+      "frame_end_30": 2552
+    },
+    {
+      "word": "nyalakan",
+      "start": 85.08,
+      "end": 85.44,
+      "frame_start_30": 2552,
+      "frame_end_30": 2563
+    },
+    {
+      "word": "lampu",
+      "start": 85.44,
+      "end": 85.88,
+      "frame_start_30": 2563,
+      "frame_end_30": 2576
+    },
+    {
+      "word": "serta",
+      "start": 85.88,
+      "end": 86.3,
+      "frame_start_30": 2576,
+      "frame_end_30": 2589
+    },
+    {
+      "word": "pembangkit",
+      "start": 86.3,
+      "end": 86.7,
+      "frame_start_30": 2589,
+      "frame_end_30": 2601
+    },
+    {
+      "word": "listriknya.",
+      "start": 86.7,
+      "end": 87.2,
+      "frame_start_30": 2601,
+      "frame_end_30": 2616
+    },
+    {
+      "word": "Selamat!",
+      "start": 87.2,
+      "end": 88.04,
+      "frame_start_30": 2616,
+      "frame_end_30": 2641
+    },
+    {
+      "word": "Bendungan",
+      "start": 88.4,
+      "end": 88.76,
+      "frame_start_30": 2652,
+      "frame_end_30": 2663
+    },
+    {
+      "word": "raksasa",
+      "start": 88.76,
+      "end": 89.1,
+      "frame_start_30": 2663,
+      "frame_end_30": 2673
+    },
+    {
+      "word": "kamu",
+      "start": 89.1,
+      "end": 89.34,
+      "frame_start_30": 2673,
+      "frame_end_30": 2680
+    },
+    {
+      "word": "jadi",
+      "start": 89.34,
+      "end": 89.62,
+      "frame_start_30": 2680,
+      "frame_end_30": 2689
+    },
+    {
+      "word": "100%.",
+      "start": 89.62,
+      "end": 90.46,
+      "frame_start_30": 2689,
+      "frame_end_30": 2714
+    },
+    {
+      "word": "Kalau",
+      "start": 90.84,
+      "end": 91.2,
+      "frame_start_30": 2725,
+      "frame_end_30": 2736
+    },
+    {
+      "word": "kamu",
+      "start": 91.2,
+      "end": 91.48,
+      "frame_start_30": 2736,
+      "frame_end_30": 2744
+    },
+    {
+      "word": "jadi",
+      "start": 91.48,
+      "end": 91.68,
+      "frame_start_30": 2744,
+      "frame_end_30": 2750
+    },
+    {
+      "word": "insinyurnya,",
+      "start": 91.68,
+      "end": 92.34,
+      "frame_start_30": 2750,
+      "frame_end_30": 2770
+    },
+    {
+      "word": "bendungan",
+      "start": 92.62,
+      "end": 92.98,
+      "frame_start_30": 2779,
+      "frame_end_30": 2789
+    },
+    {
+      "word": "raksasa",
+      "start": 92.98,
+      "end": 93.38,
+      "frame_start_30": 2789,
+      "frame_end_30": 2801
+    },
+    {
+      "word": "ini",
+      "start": 93.38,
+      "end": 93.62,
+      "frame_start_30": 2801,
+      "frame_end_30": 2809
+    },
+    {
+      "word": "lebih",
+      "start": 93.62,
+      "end": 93.9,
+      "frame_start_30": 2809,
+      "frame_end_30": 2817
+    },
+    {
+      "word": "prioritas",
+      "start": 93.9,
+      "end": 94.48,
+      "frame_start_30": 2817,
+      "frame_end_30": 2834
+    },
+    {
+      "word": "buat",
+      "start": 94.48,
+      "end": 94.7,
+      "frame_start_30": 2834,
+      "frame_end_30": 2841
+    },
+    {
+      "word": "pembangkit",
+      "start": 94.7,
+      "end": 95.14,
+      "frame_start_30": 2841,
+      "frame_end_30": 2854
+    },
+    {
+      "word": "listrik",
+      "start": 95.14,
+      "end": 95.64,
+      "frame_start_30": 2854,
+      "frame_end_30": 2869
+    },
+    {
+      "word": "atau",
+      "start": 95.64,
+      "end": 96.1,
+      "frame_start_30": 2869,
+      "frame_end_30": 2883
+    },
+    {
+      "word": "sumber",
+      "start": 96.1,
+      "end": 96.58,
+      "frame_start_30": 2883,
+      "frame_end_30": 2897
+    },
+    {
+      "word": "irigasi",
+      "start": 96.58,
+      "end": 97.12,
+      "frame_start_30": 2897,
+      "frame_end_30": 2914
+    },
+    {
+      "word": "dan",
+      "start": 97.12,
+      "end": 97.28,
+      "frame_start_30": 2914,
+      "frame_end_30": 2918
+    },
+    {
+      "word": "air",
+      "start": 97.28,
+      "end": 97.46,
+      "frame_start_30": 2918,
+      "frame_end_30": 2924
+    },
+    {
+      "word": "bersih.",
+      "start": 97.46,
+      "end": 97.88,
+      "frame_start_30": 2924,
+      "frame_end_30": 2936
+    },
+    {
+      "word": "Tulis",
+      "start": 98.1,
+      "end": 98.42,
+      "frame_start_30": 2943,
+      "frame_end_30": 2953
+    },
+    {
+      "word": "di",
+      "start": 98.42,
+      "end": 98.5,
+      "frame_start_30": 2953,
+      "frame_end_30": 2955
+    },
+    {
+      "word": "komentar.",
+      "start": 98.5,
+      "end": 98.88,
+      "frame_start_30": 2955,
+      "frame_end_30": 2966
+    }
+  ]
+}
