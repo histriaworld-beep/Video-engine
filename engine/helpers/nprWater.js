@@ -198,7 +198,8 @@ export function createFlowRibbon(curvePoints, options = {}) {
 
       void main() {
         float edgeFade = smoothstep(0.0, 0.22, vUv.x) * smoothstep(1.0, 0.78, vUv.x);
-        float stream = sin((vUv.y - uTime * uSpeed) * 14.0 + sin(vUv.x * 10.0) * 1.6);
+        float warp = sin(vUv.x * 13.0 + vUv.y * 4.0) * 1.3 + cos(vUv.x * 23.0 - uTime * 1.1) * 0.55;
+        float stream = sin((vUv.y - uTime * uSpeed) * 11.5 + warp) * 0.65 + sin((vUv.y - uTime * uSpeed * 0.7) * 21.0 - warp * 0.7) * 0.35;
         float streak = smoothstep(0.42, 0.90, stream);
         float edgeFoam = smoothstep(0.18, 0.08, min(vUv.x, 1.0 - vUv.x));
 

@@ -67,7 +67,7 @@ export async function buildShot({ scene, camera, THREE, mode }) {
     world.mainFlow.visible = dryT < 0.85;
     sign10.visible = localT >= 5.2;
 
-    excavator.userData.armGroup.rotation.z = Math.sin(tSec * 2.3) * 0.14;
+    excavator.userData.update(tSec);
     world.host.userData.armR.rotation.z = 2.25 + Math.sin(tSec * 5.2) * 0.20;
 
     playCameraTimeline([

@@ -1,5 +1,5 @@
 import {
-  buildBendunganWorld, createArchDam, createDebrisBurst, createSignboard, faceCameraYawOnly,
+  buildBendunganWorld, createArchDam, createDamCrackAsset, createDebrisBurst, createSignboard, faceCameraYawOnly,
   playCameraTimeline, orbitCamera, dollyCamera, easeOutBack,
 } from './bendungan_world.js';
 
@@ -18,21 +18,18 @@ export async function buildShot({ scene, camera, THREE, mode }) {
   scaleSign.position.set(-4.6, 10.6, -9.2);
   scene.add(scaleSign);
 
-  const crackGroup = new THREE.Group();
-  [
-    [0.0, 7.2, -7.5, 0.22, 1.5, 0.22],
-    [-0.18, 6.0, -7.3, 0.24, 1.6, -0.3],
-    [0.14, 4.7, -7.1, 0.24, 1.6, 0.28],
-    [-0.12, 3.4, -6.9, 0.24, 1.5, -0.22],
-    [0.18, 2.1, -6.7, 0.24, 1.5, 0.2],
-  ].forEach(([x, y, z, w, h, rz]) => {
-    const p = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.34), world.mats.danger);
-    p.position.set(x, y, z);
-    p.rotation.z = rz;
-    crackGroup.add(p);
+  const crackAsset = createDamCrackAsset({
+    width: 3.4,
+    height: 7.4,
+    seed: 3,
+    enableSeepage: true,
+    showSensor: true,
+    curveRadius: 14.8,
   });
-  crackGroup.visible = false;
-  damGroup.add(crackGroup);
+  crackAsset.position.set(0, 4.15, -7.30);
+  crackAsset.rotation.x = -0.15;
+  crackAsset.visible = false;
+  damGroup.add(crackAsset);
 
   const debris = createDebrisBurst(14, world.mats.concrete, new THREE.Vector3(0, 5.0, -6.9));
   scene.add(debris);
@@ -44,7 +41,7 @@ export async function buildShot({ scene, camera, THREE, mode }) {
     damGroup.scale.y = Math.max(0.15, easeOutBack(pop));
 
     const danger = tSec >= 5.0;
-    crackGroup.visible = danger;
+    crackAsset.userData.update(tSec, danger);
     const dt = danger ? tSec - 5.0 : -1;
     debris.userData.update(dt, danger);
     const shake = danger ? Math.sin(tSec * 54) * 0.22 * Math.max(0, 1 - dt * 0.45) : 0;

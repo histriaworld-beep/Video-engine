@@ -1,5 +1,5 @@
 import {
-  buildBendunganWorld, createArchDam, createDiversionTunnel, createPowerhouse,
+  buildBendunganWorld, createArchDam, createDiversionTunnel, createPowerhouse, createReservoirWater,
   createTransmissionTower, createCatenaryCable, createSignboard, faceCameraYawOnly,
   playCameraTimeline, dollyCamera, orbitCamera, easeInOutQuint,
 } from './bendungan_world.js';
@@ -22,11 +22,19 @@ export async function buildShot({ scene, camera, THREE, mode }) {
   scene.add(tunnel);
   const { plug } = tunnel.userData;
 
-  const reservoir = new THREE.Mesh(
-    new THREE.BoxGeometry(16.0, 7.6, 30),
-    world.mats.reservoir
-  );
-  reservoir.position.set(0, -1.6, -26.0);
+  const reservoir = new THREE.Group();
+  const resBody = new THREE.Mesh(new THREE.BoxGeometry(19.0, 7.4, 34), world.mats.reservoir);
+  resBody.position.set(0, -3.72, 0);
+  const resSurface = createReservoirWater({
+    width: 19.2,
+    depth: 34.2,
+    segments: world.isFinal ? 56 : 36,
+    fogColor: world.lighting.config.skyColor,
+    fogNear: world.lighting.config.fogNear,
+    fogFar: world.lighting.config.fogFar,
+  });
+  reservoir.add(resBody, resSurface);
+  reservoir.position.set(0, 2.2, -26.8);
   scene.add(reservoir);
 
   const ph = createPowerhouse(world.mats, world.isFinal);
@@ -80,7 +88,8 @@ export async function buildShot({ scene, camera, THREE, mode }) {
       plug.position.y = 5.2 - easeInOutQuint(Math.min(1, localT / 3.2)) * 3.55;
     }
     const fillT = easeInOutQuint(Math.min(1, Math.max(0, (localT - 1.5) / 7.2)));
-    reservoir.position.y = -1.6 + fillT * 4.55;
+    reservoir.position.y = 2.0 + fillT * 4.85;
+    resSurface.userData.update(tSec);
 
     const on = localT >= 8.8;
     glowMat.color.setHex(on ? 0xffe066 : 0x475569);

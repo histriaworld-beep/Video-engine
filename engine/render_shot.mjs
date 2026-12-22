@@ -59,11 +59,12 @@ function startStaticServer(rootDir) {
 <body>
 <script type="module">
 import * as THREE from 'three';
-import { createStudioRenderer, createToonGradient, addNormalHullOutline } from '/engine/core/visualEngine.js';
+import { createStudioRenderer, createStudioEnvironment, createToonGradient, addNormalHullOutline } from '/engine/core/visualEngine.js';
 
 window.__initEngine = async ({ width, height, mode, project, shot }) => {
   const renderer = createStudioRenderer(width, height, mode);
   const scene = new THREE.Scene();
+  createStudioEnvironment(renderer, scene);
   const camera = new THREE.PerspectiveCamera(40, width / height, 0.5, 280);
   camera.position.set(12, 9, 18);
   camera.lookAt(0, 1.5, 0);

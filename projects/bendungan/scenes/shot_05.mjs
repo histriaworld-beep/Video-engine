@@ -16,7 +16,7 @@ export async function buildShot({ scene, camera, THREE, mode }) {
   const damZ = -8.8;
   const geoCut = createGeologicalCutaway(world.mats, { isFinal: world.isFinal, damZCenter: damZ });
   scene.add(geoCut);
-  const { keyTrench, groutCols } = geoCut.userData;
+  const { keyTrench, groutCols, seepTubes } = geoCut.userData;
 
   const damGroup = createArchDam(world.mats, { height: 7.4, zCenter: damZ, isFinal: world.isFinal });
   damGroup.position.y = 0.2;
@@ -52,6 +52,7 @@ export async function buildShot({ scene, camera, THREE, mode }) {
       keyTrench.visible = false;
       groutCols.forEach((c) => (c.visible = false));
       upliftArrows.forEach((a) => (a.visible = true));
+      seepTubes.forEach((t) => (t.visible = true));
       sign65.visible = false;
       seepDrops.forEach((d, i) => {
         d.visible = true;
@@ -63,6 +64,7 @@ export async function buildShot({ scene, camera, THREE, mode }) {
       damGroup.position.y = 0.2;
       seepDrops.forEach((d) => (d.visible = false));
       upliftArrows.forEach((a) => (a.visible = false));
+      seepTubes.forEach((t) => (t.visible = false));
       keyTrench.visible = true;
       keyTrench.scale.y = Math.max(0.1, easeOutBack(Math.min(1, (localT - 8.4) / 1.8)));
       groutCols.forEach((c, i) => { c.visible = localT > 9.9 + i * 0.25; });

@@ -1,5 +1,5 @@
 import {
-  buildBendunganWorld, createArchDam, createThickArrow, createSignboard, faceCameraYawOnly,
+  buildBendunganWorld, createArchDam, createDamCrackAsset, createThickArrow, createSignboard, faceCameraYawOnly,
   playCameraTimeline, dollyCamera, topDownCamera, orbitCamera, easeInOutQuint, easeOutBack,
 } from './bendungan_world.js';
 import { applyNprMesh } from '/engine/core/visualEngine.js';
@@ -18,19 +18,17 @@ export async function buildShot({ scene, camera, THREE, mode }) {
   applyNprMesh(thinWall, { isFinal: world.isFinal, outlineThickness: 0.045 });
   scene.add(thinWall);
 
-  const crackGroup = new THREE.Group();
-  [
-    [0.0, 2.2, 0.54, 0.26, 1.85, 0.24],
-    [-0.28, 0.65, 0.54, 0.26, 1.85, -0.28],
-    [0.18, -0.85, 0.54, 0.26, 1.85, 0.22],
-  ].forEach(([x, y, z, w, h, rz]) => {
-    const p = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.22), world.mats.danger);
-    p.position.set(x, y, z);
-    p.rotation.z = rz;
-    crackGroup.add(p);
+  const crackAsset = createDamCrackAsset({
+    width: 3.6,
+    height: 7.4,
+    seed: 11,
+    enableSeepage: true,
+    showSensor: true,
+    curveRadius: 0,
   });
-  crackGroup.visible = false;
-  thinWall.add(crackGroup);
+  crackAsset.position.set(0, 0.1, 0.47);
+  crackAsset.visible = false;
+  thinWall.add(crackAsset);
 
   const archGroup = createArchDam(world.mats, { isFinal: world.isFinal });
   archGroup.visible = false;
@@ -69,8 +67,9 @@ export async function buildShot({ scene, camera, THREE, mode }) {
       const push = easeInOutQuint(Math.min(1, localT / 6.2));
       thinWall.position.z = -8.8 + push * 0.85;
       thinWall.rotation.x = push * 0.08;
-      crackGroup.visible = localT > 4.0;
-      thinMat.color.setHex(crackGroup.visible && Math.floor(tSec * 10) % 2 === 0 ? 0xffb3ad : 0xffffff);
+      const showCrack = localT > 4.0;
+      crackAsset.userData.update(tSec, showCrack);
+      thinMat.color.setHex(0xffffff);
       world.host.userData.setMood('worried');
     } else {
       thinWall.visible = false;
@@ -85,8 +84,13 @@ export async function buildShot({ scene, camera, THREE, mode }) {
 
     playCameraTimeline([
       {
-        start: 0.0, end: 8.6,
-        apply: (p) => dollyCamera(camera, [3.2, 10.6, 22.0], [-1.4, 9.8, 17.5], [0, 3.8, -9.0], p),
+        start: 0.0, end: 4.2,
+        apply: (p) => dollyCamera(camera, [3.2, 10.6, 22.0], [0.8, 8.2, 14.5], [0, 3.8, -9.0], p),
+      },
+      {
+        // Close-up detail Dam_Crack_Asset, rembesan & sensor pemantau retakan
+        start: 4.2, end: 8.6,
+        apply: (p) => dollyCamera(camera, [2.6, 6.0, 9.2], [1.2, 4.8, 5.6], [0, 3.8, -8.3], p),
       },
       {
         start: 8.6, end: 13.4,

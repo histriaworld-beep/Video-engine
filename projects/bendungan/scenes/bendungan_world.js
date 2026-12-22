@@ -6,11 +6,12 @@ import { createCanyonBanks } from '/engine/environment/terrain.js';
 import { createLayeredMountains } from '/engine/environment/mountains.js';
 import { createInspectionRoadAndTruck } from '/engine/environment/roadsAndProps.js';
 import { createHostCharacter } from '/engine/characters/hostEngineer.js';
-import { createNprWater, createFlowRibbon } from '/engine/helpers/nprWater.js';
+import { createRiverWater, createFlowRibbon } from '/engine/water/riverWater.js';
 import { snapToSurface, checkPlacement } from '/engine/helpers/snapToSurface.js';
 
 export { easeInOutQuint, easeOutCubic, easeOutBack, orbitCamera, dollyCamera, topDownCamera, trackingCamera, playCameraTimeline } from '/engine/core/cameraRig.js';
 export { createArchDam, createPremiumArchDam } from '/engine/assets/dam/archDam.js';
+export { createDamCrackAsset } from '/engine/assets/dam/damCrack.js';
 export { createHostCharacter } from '/engine/characters/hostEngineer.js';
 export { createExcavator } from '/engine/assets/machinery/excavator.js';
 export { createTowerCrane } from '/engine/assets/machinery/towerCrane.js';
@@ -22,6 +23,7 @@ export { createSpillway } from '/engine/assets/hydro/spillway.js';
 export { createTurbine } from '/engine/assets/hydro/turbine.js';
 export { createPowerhouse, createTransmissionTower, createCatenaryCable } from '/engine/assets/hydro/powerhouse.js';
 export { createGeologicalCutaway } from '/engine/assets/geological/foundation.js';
+export { createReservoirWater } from '/engine/water/reservoirWater.js';
 export { createSplashSystem, createDebrisBurst } from '/engine/core/splashVfx.js';
 
 /**
@@ -44,7 +46,7 @@ export function buildBendunganWorld({ scene, mode, preset = 'day_clear', lightOv
   const { riverBed } = createCanyonBanks(scene, mats, isFinal);
 
   // Air sungai NPR (gelombang silang 4-arah + shoreline foam + sun glint)
-  const water = createNprWater({
+  const water = createRiverWater({
     width: 21,
     depth: 136,
     segments: isFinal ? 88 : 48,

@@ -4,10 +4,10 @@ import { createMaterialLibrary } from '/engine/materials/materialLibrary.js';
 import { applyLightingRig } from '/engine/lighting/lightingRig.js';
 
 /**
- * engine/core/visualEngine.js (v6)
- * - Satu-satunya pembuat renderer NPR (SRGBColorSpace, NoToneMapping, PCFSoftShadowMap)
- * - Guard aman zero-length normal pada Inverted Hull Outline
- * - Re-export materialLibrary & lightingRig untuk kompatibilitas backward
+ * engine/core/visualEngine.js (V7.1)
+ * - Tambah createStudioEnvironment(renderer, scene): PMREM procedural sky/ground ibl!
+ *   MEMPERBAIKI bidang hitam pada material metallic/steel/glass/roof/road di Three.js PBR.
+ * - ACESFilmicToneMapping + exposure 1.12
  */
 
 export function createToonGradient(bands = [92, 180, 255]) {
@@ -20,12 +20,50 @@ export function createToonGradient(bands = [92, 180, 255]) {
   return tex;
 }
 
+export function createStudioEnvironment(renderer, scene) {
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envScene = new THREE.Scene();
+
+  // Gradasi langit lembut atas + ground bounce hangat bawah agar logam/kaca tidak pernah hitam pekat!
+  const skyDome = new THREE.Mesh(
+    new THREE.SphereGeometry(20, 16, 12),
+    new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      vertexShader: /* glsl */ `
+        varying vec3 vDir;
+        void main() {
+          vDir = normalize(position);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        varying vec3 vDir;
+        void main() {
+          float h = clamp(vDir.y * 0.5 + 0.5, 0.0, 1.0);
+          vec3 ground = vec3(0.46, 0.44, 0.39);
+          vec3 horizon = vec3(0.84, 0.90, 0.96);
+          vec3 zenith = vec3(0.58, 0.78, 0.98);
+          vec3 col = h < 0.5 ? mix(ground, horizon, h * 2.0) : mix(horizon, zenith, (h - 0.5) * 2.0);
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `,
+    })
+  );
+  envScene.add(skyDome);
+
+  const envRT = pmrem.fromScene(envScene, 0.04);
+  scene.environment = envRT.texture;
+  pmrem.dispose();
+  return envRT;
+}
+
 export function createStudioRenderer(width, height, mode = 'draft') {
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
   renderer.setSize(width, height, false);
   renderer.setPixelRatio(1);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.NoToneMapping;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
   renderer.shadowMap.enabled = mode === 'final';
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   document.body.appendChild(renderer.domElement);
@@ -37,7 +75,7 @@ export function createStudioLighting(scene, mode = 'draft', options = {}) {
   return applyLightingRig(scene, mode, preset, options);
 }
 
-export function addNormalHullOutline(mesh, thickness = 0.045, color = PALETTE.outlineInk) {
+export function addNormalHullOutline(mesh, thickness = 0.032, color = 0x263244) {
   const outlineMat = new THREE.ShaderMaterial({
     side: THREE.BackSide,
     uniforms: {
@@ -74,9 +112,9 @@ export function applyNprMesh(mesh, options = {}) {
     isFinal = true,
     castShadow = true,
     receiveShadow = true,
-    outline = true,
-    outlineThickness = 0.045,
-    outlineColor = PALETTE.outlineInk,
+    outline = false,
+    outlineThickness = 0.03,
+    outlineColor = 0x263244,
   } = options;
 
   mesh.castShadow = isFinal && castShadow;

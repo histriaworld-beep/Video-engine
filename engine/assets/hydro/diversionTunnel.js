@@ -43,7 +43,7 @@ export function createDiversionTunnel(mats, options = {}) {
 
   let plug = null;
   if (withPlug) {
-    plug = new THREE.Mesh(new THREE.BoxGeometry(0.68, 3.8, 4.4), mats.steelMid);
+    plug = new THREE.Mesh(new THREE.BoxGeometry(0.72, 3.8, 4.4), mats.steelLight);
     plug.position.set(-6.45, 5.2, -11.5);
     applyNprMesh(plug, { isFinal, outlineThickness: 0.04 });
     g.add(plug);
