@@ -1,0 +1,45 @@
+{
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 3,
+      "top_label": "EXCAVATOR PREMIUM",
+      "label_role": "key"
+    },
+    {
+      "id": "02",
+      "start": 3,
+      "end": 6,
+      "top_label": "PROGRES 65%",
+      "label_role": "key"
+    },
+    {
+      "id": "03",
+      "start": 6,
+      "end": 9,
+      "top_label": "WHIP PAN",
+      "label_role": "key"
+    },
+    {
+      "id": "04",
+      "start": 9,
+      "end": 12,
+      "top_label": "JEMBATAN PREMIUM",
+      "label_role": "key"
+    }
+  ],
+  "keywords": {
+    "key": [
+      "premium"
+    ],
+    "solve": [
+      "selesai"
+    ],
+    "tech": [
+      "excavator",
+      "bulldozer",
+      "jembatan"
+    ]
+  }
+}

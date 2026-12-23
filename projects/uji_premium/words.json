@@ -1,0 +1,54 @@
+{
+  "words": [
+    {
+      "word": "ASET",
+      "start": 0.35,
+      "end": 1.0
+    },
+    {
+      "word": "PREMIUM",
+      "start": 1.1,
+      "end": 1.75
+    },
+    {
+      "word": "ASLI",
+      "start": 1.85,
+      "end": 2.5
+    },
+    {
+      "word": "TANAH",
+      "start": 3.35,
+      "end": 4.0
+    },
+    {
+      "word": "DIPADATKAN",
+      "start": 4.1,
+      "end": 4.75
+    },
+    {
+      "word": "TRANSISI",
+      "start": 6.35,
+      "end": 7.0
+    },
+    {
+      "word": "WHIP",
+      "start": 7.1,
+      "end": 7.75
+    },
+    {
+      "word": "PAN",
+      "start": 7.85,
+      "end": 8.5
+    },
+    {
+      "word": "HASILNYA",
+      "start": 9.35,
+      "end": 10.0
+    },
+    {
+      "word": "SELESAI",
+      "start": 10.1,
+      "end": 10.75
+    }
+  ]
+}
