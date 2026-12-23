@@ -66,7 +66,7 @@ function addEnvironment({ scene, THREE, factory, center, size, groundColor = '#d
 }
 
 function framePremium(THREE, camera, object, center, size, shot, direction, zoom = 1.1) {
-  const framed = framePremium(THREE, camera, object, center, size, shot, direction);
+  const framed = frameObject(THREE, camera, object, { shot, direction, aspect: 9 / 16 });
   camera.position.lerp(center, 1 - 1 / zoom);
   camera.lookAt(center.x, center.y + size.y * 0.22, center.z);
   camera.updateMatrixWorld(true);
@@ -89,7 +89,7 @@ function prepare({ scene, camera, THREE, built, shot, direction, rotY = -0.38, g
 
 function addLabel(scene, THREE, text, subtext, color, center, box, size) {
   // Label 3D sengaja tidak dipakai: subtitle sudah cukup dan sprite menutup subjek saat kamera dekat.
-  return label;
+  return null;
 }
 
 export async function buildPremiumShot(kind, { scene, camera, THREE }) {
