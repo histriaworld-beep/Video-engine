@@ -1,0 +1,59 @@
+name: Render Bendungan Cloud
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-bendungan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Ambil Video-engine
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Pasang FFmpeg dan alat bantu
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg jq bc
+
+      - name: Pasang dependency
+        run: npm ci --no-audit --no-fund
+
+      - name: Pasang Chromium Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Buat timeline dan audio bukti sementara
+        run: |
+          cat > projects/bendungan/timeline.json <<'JSON'
+          {
+            "shots": [
+              { "id": "01", "start": 0, "end": 3 },
+              { "id": "02", "start": 3, "end": 6 },
+              { "id": "03", "start": 6, "end": 9 }
+            ]
+          }
+          JSON
+          ffmpeg -y -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=44100 -t 9 -c:a libmp3lame projects/bendungan/voice.mp3
+
+      - name: Render draft MP4 bendungan
+        run: bash render.sh bendungan --draft
+
+      - name: Simpan MP4 dan QC grid
+        uses: actions/upload-artifact@v4
+        with:
+          name: bendungan-draft-cloud
+          path: |
+            projects/bendungan/output/final.mp4
+            projects/bendungan/qc_grid.png
+          if-no-files-found: error
+          retention-days: 7
