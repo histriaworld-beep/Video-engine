@@ -40,11 +40,12 @@ function addEnvironment({ scene, THREE, factory, center, size, groundColor = '#d
   const hillMat = new THREE.MeshStandardMaterial({ color: '#69b65c', roughness: 1 });
   for (let i = 0; i < 5; i++) {
     const hill = new THREE.Mesh(new THREE.ConeGeometry(10 + i * 2, 9 + i * 1.5, 7), hillMat);
-    hill.position.set(center.x - 34 + i * 17, 3.5, center.z - 34 - (i % 2) * 7);
+    hill.scale.y = 0.55;
+    hill.position.set(center.x - 34 + i * 17, 2, center.z - 38 - (i % 2) * 7);
     scene.add(hill);
   }
 
-  for (const [x, z, s] of [[-radius * 0.42, -radius * 0.24, 0.8], [radius * 0.42, -radius * 0.28, 1], [radius * 0.34, radius * 0.16, 0.65]]) {
+  for (const [x, z, s] of [[-radius * 0.5, -radius * 0.34, 0.8], [radius * 0.5, -radius * 0.36, 1]]) {
     const tree = buildTropicalTree(THREE, factory).group;
     tree.position.set(center.x + x, 0, center.z + z);
     tree.scale.setScalar(s);
@@ -65,14 +66,6 @@ function addEnvironment({ scene, THREE, factory, center, size, groundColor = '#d
   }
 }
 
-function framePremium(THREE, camera, object, center, size, shot, direction, zoom = 1.1) {
-  const framed = frameObject(THREE, camera, object, { shot, direction, aspect: 9 / 16 });
-  camera.position.lerp(center, 1 - 1 / zoom);
-  camera.lookAt(center.x, center.y + size.y * 0.22, center.z);
-  camera.updateMatrixWorld(true);
-  return framed;
-}
-
 function prepare({ scene, camera, THREE, built, shot, direction, rotY = -0.38, groundColor }) {
   const factory = new ThreeMaterialFactory(THREE);
   const object = built.group || built;
@@ -83,7 +76,7 @@ function prepare({ scene, camera, THREE, built, shot, direction, rotY = -0.38, g
   const center = box.getCenter(new THREE.Vector3());
   const size = box.getSize(new THREE.Vector3());
   addEnvironment({ scene, THREE, factory, center, size, groundColor });
-  const framed = framePremium(THREE, camera, object, center, size, shot, direction);
+  const framed = frameObject(THREE, camera, object, { shot, direction, aspect: 9 / 16 });
   return { factory, object, box, center, size, framed };
 }
 
@@ -111,7 +104,7 @@ export async function buildPremiumShot(kind, { scene, camera, THREE }) {
       const e = ease(progress);
       if (upper) upper.rotation.y = -0.28 + e * 0.56;
       if (boom) boom.rotation.z = Math.sin(progress * Math.PI) * 0.08;
-      framePremium(THREE, camera, ctx.object, ctx.center, ctx.size, 'medium', [1 - e * 0.18, 0.34, 1.15], 1.14);
+      frameObject(THREE, camera, ctx.object, { shot: 'medium', direction: [1 - e * 0.18, 0.34, 1.15], aspect: 9 / 16 });
     };
   }
 
@@ -128,7 +121,7 @@ export async function buildPremiumShot(kind, { scene, camera, THREE }) {
     const startX = ctx.object.position.x;
     return (_t, progress) => {
       ctx.object.position.x = startX - 0.8 + ease(progress) * 1.6;
-      framePremium(THREE, camera, ctx.object, ctx.center, ctx.size, 'wide', [1, 0.32 + progress * 0.06, 1.1], 1.16);
+      frameObject(THREE, camera, ctx.object, { shot: 'wide', direction: [1, 0.32 + progress * 0.06, 1.1], aspect: 9 / 16 });
     };
   }
 
@@ -160,7 +153,7 @@ export async function buildPremiumShot(kind, { scene, camera, THREE }) {
         const opacity = Math.sin(local * Math.PI) * (offset === -0.34 ? 0.34 : 0.16);
         ghost.traverse((child) => { if (child.isMesh) child.material.opacity = opacity; });
       }
-      framePremium(THREE, camera, ctx.object, ctx.center, ctx.size, 'medium', [1, 0.34, 1.1], 1.12);
+      frameObject(THREE, camera, ctx.object, { shot: 'medium', direction: [1, 0.34, 1.1], aspect: 9 / 16 });
     };
   }
 
@@ -175,6 +168,6 @@ export async function buildPremiumShot(kind, { scene, camera, THREE }) {
   }));
   return (_t, progress) => {
     const e = ease(progress);
-framePremium(THREE, camera, ctx.object, ctx.center, ctx.size, progress < 0.55 ? 'wide' : 'medium', [0.72 + e * 0.22, 0.34 - e * 0.06, 1], 1.08);
+frameObject(THREE, camera, ctx.object, { shot: progress < 0.55 ? 'wide' : 'medium', direction: [0.72 + e * 0.22, 0.34 - e * 0.06, 1], aspect: 9 / 16 });
   };
 }
