@@ -27,7 +27,7 @@ function addEnvironment({ scene, THREE, factory, center, size, groundColor = '#d
   sun.shadow.mapSize.set(1024, 1024);
   scene.add(sun);
 
-  const radius = Math.max(size.x, size.z) * 2.4 + 14;
+  const radius = Math.max(size.x, size.z) * 1.55 + 9;
   const ground = new THREE.Mesh(
     new THREE.CircleGeometry(radius, 64),
     new THREE.MeshStandardMaterial({ color: groundColor, roughness: 1 }),
@@ -65,10 +65,10 @@ function addEnvironment({ scene, THREE, factory, center, size, groundColor = '#d
   }
 }
 
-function framePremium(THREE, camera, object, center, size, shot, direction, zoom = 1.28) {
+function framePremium(THREE, camera, object, center, size, shot, direction, zoom = 1.1) {
   const framed = framePremium(THREE, camera, object, center, size, shot, direction);
   camera.position.lerp(center, 1 - 1 / zoom);
-  camera.lookAt(center.x, center.y + size.y * 0.62, center.z);
+  camera.lookAt(center.x, center.y + size.y * 0.22, center.z);
   camera.updateMatrixWorld(true);
   return framed;
 }
@@ -88,14 +88,7 @@ function prepare({ scene, camera, THREE, built, shot, direction, rotY = -0.38, g
 }
 
 function addLabel(scene, THREE, text, subtext, color, center, box, size) {
-  const label = createLabelSprite(THREE, {
-    text,
-    subtext,
-    color,
-    scale: Math.max(size.x, size.y, size.z) / 4.6,
-  });
-  label.position.set(center.x, box.max.y + size.y * 0.36, center.z);
-  scene.add(label);
+  // Label 3D sengaja tidak dipakai: subtitle sudah cukup dan sprite menutup subjek saat kamera dekat.
   return label;
 }
 
@@ -118,7 +111,7 @@ export async function buildPremiumShot(kind, { scene, camera, THREE }) {
       const e = ease(progress);
       if (upper) upper.rotation.y = -0.28 + e * 0.56;
       if (boom) boom.rotation.z = Math.sin(progress * Math.PI) * 0.08;
-      framePremium(THREE, camera, ctx.object, ctx.center, ctx.size, 'medium', [1 - e * 0.18, 0.34, 1.15], 1.34);
+      framePremium(THREE, camera, ctx.object, ctx.center, ctx.size, 'medium', [1 - e * 0.18, 0.34, 1.15], 1.14);
     };
   }
 
@@ -135,7 +128,7 @@ export async function buildPremiumShot(kind, { scene, camera, THREE }) {
     const startX = ctx.object.position.x;
     return (_t, progress) => {
       ctx.object.position.x = startX - 0.8 + ease(progress) * 1.6;
-      framePremium(THREE, camera, ctx.object, ctx.center, ctx.size, 'wide', [1, 0.32 + progress * 0.06, 1.1], 1.38);
+      framePremium(THREE, camera, ctx.object, ctx.center, ctx.size, 'wide', [1, 0.32 + progress * 0.06, 1.1], 1.16);
     };
   }
 
@@ -167,7 +160,7 @@ export async function buildPremiumShot(kind, { scene, camera, THREE }) {
         const opacity = Math.sin(local * Math.PI) * (offset === -0.34 ? 0.34 : 0.16);
         ghost.traverse((child) => { if (child.isMesh) child.material.opacity = opacity; });
       }
-      framePremium(THREE, camera, ctx.object, ctx.center, ctx.size, 'medium', [1, 0.34, 1.1], 1.3);
+      framePremium(THREE, camera, ctx.object, ctx.center, ctx.size, 'medium', [1, 0.34, 1.1], 1.12);
     };
   }
 
@@ -182,6 +175,6 @@ export async function buildPremiumShot(kind, { scene, camera, THREE }) {
   }));
   return (_t, progress) => {
     const e = ease(progress);
-framePremium(THREE, camera, ctx.object, ctx.center, ctx.size, progress < 0.55 ? 'wide' : 'medium', [0.72 + e * 0.22, 0.34 - e * 0.06, 1], 1.22);
+framePremium(THREE, camera, ctx.object, ctx.center, ctx.size, progress < 0.55 ? 'wide' : 'medium', [0.72 + e * 0.22, 0.34 - e * 0.06, 1], 1.08);
   };
 }
