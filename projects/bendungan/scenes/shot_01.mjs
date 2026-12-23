@@ -24,12 +24,38 @@ export async function buildShot({ scene, camera, THREE, createToonGradient, mode
     damGroup.add(seg);
   }
 
-  // Crest / jalan inspeksi tipis di puncak bendungan
-  const crestMat = new THREE.MeshToonMaterial({ color: 0xe2dfd8, gradientMap: world.grad });
-  const crest = new THREE.Mesh(new THREE.BoxGeometry(16.6, 0.5, 2.6), crestMat);
-  crest.position.set(0, 7.9, -9.8);
-  addCleanEdges(crest, 24, 0x1b1e28, 0.7);
-  damGroup.add(crest);
+  // Jalan crest mengikuti lengkung bendungan: aspal mulus satu jalur,
+  // garis tepi kuning + marka putus-putus putih, tanpa petak-petak.
+  const asphaltMat = new THREE.MeshToonMaterial({ color: 0x3d4450, gradientMap: world.grad });
+  const edgeMat = new THREE.MeshBasicMaterial({ color: 0xf4b400 });
+  const dashMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  const railMat = new THREE.MeshToonMaterial({ color: 0x9fb4c4, gradientMap: world.grad });
+  for (let i = 0; i < segCount; i++) {
+    const t = i / (segCount - 1);
+    const angle = (t - 0.5) * 1.15;
+    const x = Math.sin(angle) * 14.8;
+    const z = -9.5 + (Math.cos(angle) - 1.0) * 10.5;
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(2.42, 0.42, 3.1), asphaltMat);
+    slab.position.set(x, 7.95, z);
+    slab.rotation.y = angle;
+    damGroup.add(slab);
+    for (const off of [-1.32, 1.32]) {
+      const line = new THREE.Mesh(new THREE.BoxGeometry(2.42, 0.08, 0.18), edgeMat);
+      line.position.set(x + Math.sin(angle) * off, 8.2, z + Math.cos(angle) * off);
+      line.rotation.y = angle;
+      damGroup.add(line);
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(2.42, 0.14, 0.14), railMat);
+      rail.position.set(x + Math.sin(angle) * (off * 1.08), 8.78, z + Math.cos(angle) * (off * 1.08));
+      rail.rotation.y = angle;
+      damGroup.add(rail);
+    }
+    if (i % 2 === 0) {
+      const dash = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.08, 0.22), dashMat);
+      dash.position.set(x, 8.2, z);
+      dash.rotation.y = angle;
+      damGroup.add(dash);
+    }
+  }
 
   // Garis retak zig-zag menempel langsung di permukaan depan dinding bendungan
   const crackGroup = new THREE.Group();

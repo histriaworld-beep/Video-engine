@@ -22,6 +22,39 @@ export async function buildShot({ scene, camera, THREE, createToonGradient, mode
   hole.rotation.y = Math.PI / 2;
   scene.add(hole);
 
+  // Tabung terowongan masuk ke tebing + cincin portal beton + dinding sayap,
+  // agar aliran terlihat masuk mulus, bukan berhenti di petak datar.
+  const tube = new THREE.Mesh(
+    new THREE.CylinderGeometry(2.62, 2.62, 7.5, 22, 1, true, 0, Math.PI),
+    new THREE.MeshToonMaterial({ color: 0x454e5c, gradientMap: world.grad, side: THREE.DoubleSide })
+  );
+  tube.rotation.z = Math.PI / 2;
+  tube.rotation.y = Math.PI / 2;
+  tube.position.set(-10.6, 0.15, -9.5);
+  scene.add(tube);
+  const ringMat = new THREE.MeshToonMaterial({ color: 0xb9c2cc, gradientMap: world.grad });
+  for (let i = 0; i < 3; i++) {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(2.86 - i * 0.1, 0.3, 8, 24, Math.PI), ringMat);
+    ring.position.set(-7.3 - i * 0.55, 0.15, -9.5);
+    ring.rotation.y = Math.PI / 2;
+    scene.add(ring);
+  }
+  for (const side of [-1, 1]) {
+    const wing = new THREE.Mesh(new THREE.BoxGeometry(4.6, 3.4, 0.7), ringMat);
+    wing.position.set(-6.2, 1.2, -9.5 + side * 3.6);
+    wing.rotation.y = side * 0.5;
+    addCleanEdges(wing, 30, 0x1b1e28, 0.5);
+    scene.add(wing);
+  }
+  // Buih di mulut terowongan
+  const foamMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 });
+  for (let i = 0; i < 9; i++) {
+    const foam = new THREE.Mesh(new THREE.SphereGeometry(0.32 + (i % 3) * 0.14, 10, 8), foamMat);
+    foam.position.set(-6.9 + (i % 3) * 0.5, 0.32, -11.1 + i * 0.42);
+    foam.scale.y = 0.45;
+    scene.add(foam);
+  }
+
   // Ribbon air berbelok masuk terowongan pengalih
   const divertRibbon = createFlowRibbon(
     [

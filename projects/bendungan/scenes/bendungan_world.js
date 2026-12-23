@@ -58,13 +58,28 @@ function makeFaceTexture(mood = 'happy') {
   ctx.strokeStyle = '#1b1e28';
   ctx.fillStyle = '#1b1e28';
   ctx.lineCap = 'round';
-  ctx.lineWidth = 10;
+  ctx.lineWidth = 13;
 
-  // Mata
+  // Mata besar dengan highlight agar ekspresi terbaca dari jauh
   ctx.beginPath();
-  ctx.arc(92, 118, 12, 0, Math.PI * 2);
-  ctx.arc(164, 118, 12, 0, Math.PI * 2);
+  ctx.ellipse(90, 116, 15, 19, 0, 0, Math.PI * 2);
+  ctx.ellipse(166, 116, 15, 19, 0, 0, Math.PI * 2);
   ctx.fill();
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.arc(96, 108, 5, 0, Math.PI * 2);
+  ctx.arc(172, 108, 5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#1b1e28';
+  // Pipi
+  ctx.globalAlpha = 0.35;
+  ctx.fillStyle = '#ff9d76';
+  ctx.beginPath();
+  ctx.ellipse(58, 152, 16, 10, 0, 0, Math.PI * 2);
+  ctx.ellipse(198, 152, 16, 10, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = '#1b1e28';
 
   if (mood === 'worried') {
     // Alis cemas
@@ -72,10 +87,15 @@ function makeFaceTexture(mood = 'happy') {
     ctx.moveTo(68, 92); ctx.lineTo(108, 78);
     ctx.moveTo(188, 92); ctx.lineTo(148, 78);
     ctx.stroke();
-    // Mulut kaget/cemas
+    // Mulut cemas terbuka (jelas terbaca: khawatir)
     ctx.beginPath();
-    ctx.arc(128, 178, 22, Math.PI * 1.15, Math.PI * 1.85);
-    ctx.stroke();
+    ctx.ellipse(128, 182, 17, 21, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#e26d5c';
+    ctx.beginPath();
+    ctx.ellipse(128, 192, 10, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#1b1e28';
   } else if (mood === 'determined') {
     ctx.beginPath();
     ctx.moveTo(70, 86); ctx.lineTo(110, 96);
@@ -87,7 +107,11 @@ function makeFaceTexture(mood = 'happy') {
   } else {
     // Happy
     ctx.beginPath();
-    ctx.arc(128, 150, 32, Math.PI * 0.18, Math.PI * 0.82);
+    ctx.arc(128, 148, 36, Math.PI * 0.15, Math.PI * 0.85);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(66, 88); ctx.quadraticCurveTo(90, 76, 112, 86);
+    ctx.moveTo(190, 88); ctx.quadraticCurveTo(166, 76, 144, 86);
     ctx.stroke();
   }
 
@@ -116,6 +140,17 @@ export function createHostCharacter(grad, mood = 'happy') {
   torso.position.y = 1.25;
   addCleanEdges(torso, 35, 0x1b1e28, 0.4);
   group.add(torso);
+  // Rompi oranye + garis reflektif (identitas pekerja langsung terbaca)
+  const vestMat = new THREE.MeshToonMaterial({ color: 0xff7a1a, gradientMap: grad });
+  const vest = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.47, 0.62, 16, 1, true), vestMat);
+  vest.position.y = 1.22;
+  group.add(vest);
+  const stripeMat = new THREE.MeshToonMaterial({ color: 0xffe66d, gradientMap: grad });
+  for (const sy of [1.08, 1.36]) {
+    const stripe = new THREE.Mesh(new THREE.CylinderGeometry(0.465, 0.475, 0.09, 16, 1, true), stripeMat);
+    stripe.position.y = sy;
+    group.add(stripe);
+  }
 
   // Lengan
   const armGeo = new THREE.CylinderGeometry(0.09, 0.09, 0.72, 8);
@@ -141,6 +176,14 @@ export function createHostCharacter(grad, mood = 'happy') {
   const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.58, 0.07, 18), helmetMat);
   brim.position.set(0, 2.24, 0.05);
   group.add(brim);
+  // Lampu helm
+  const lampBase = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.2, 0.1), limbMat);
+  lampBase.position.set(0, 2.48, 0.46);
+  group.add(lampBase);
+  const lampLens = new THREE.Mesh(new THREE.CircleGeometry(0.07, 14),
+    new THREE.MeshBasicMaterial({ color: 0xffe66d }));
+  lampLens.position.set(0, 2.48, 0.515);
+  group.add(lampLens);
 
   group.userData = { armL, armR, head, faceMat };
   group.userData.setMood = (nextMood) => {
@@ -247,22 +290,65 @@ export function buildBendunganWorld({ scene, THREE, createToonGradient, mode }) 
 
   // Dua tebing lembah kiri & kanan (Midground)
   function buildBank(side = -1) {
+    // Terrain terpahat satu mesh: lereng sungai -> tebing batu -> rumput,
+    // warna menyatu per ketinggian (vertex color), tanpa sambungan kotak.
+    const geo = new THREE.PlaneGeometry(30, 110, 36, 72);
+    geo.rotateX(-Math.PI / 2);
+    const pos = geo.attributes.position;
+    const colors = [];
+    const cSand = new THREE.Color(0xc8a97e);
+    const cRock = new THREE.Color(0x8a7a68);
+    const cRockDark = new THREE.Color(0x6f6254);
+    const cGrass = new THREE.Color(0x6db35c);
+    const cGrassLight = new THREE.Color(0x8fce72);
+    const tmp = new THREE.Color();
+    for (let i = 0; i < pos.count; i++) {
+      const lx = pos.getX(i);           // -15..15, tepi sungai di lx=-15 (sebelum mirror)
+      const lz = pos.getZ(i);
+      const t = (lx + 15) / 30;         // 0 tepi sungai, 1 daratan tinggi
+      const rise = Math.pow(Math.max(0, t - 0.12) / 0.88, 1.35) * 8.2;
+      const noise = Math.sin(lz * 0.32 + lx * 0.9) * 0.55 + Math.sin(lz * 0.11 - lx * 0.4) * 0.8;
+      const y = -1.1 + rise + noise * Math.min(1, t * 2.2);
+      pos.setY(i, y);
+      if (y < 0.4) tmp.copy(cSand).lerp(cRock, Math.max(0, (y + 1.1) / 1.5));
+      else if (y < 4.6) tmp.copy(cRock).lerp(cRockDark, 0.5 + 0.5 * Math.sin(lz * 0.7 + lx));
+      else if (y < 6.4) tmp.copy(cRock).lerp(cGrass, (y - 4.6) / 1.8);
+      else tmp.copy(cGrass).lerp(cGrassLight, 0.5 + 0.5 * Math.sin(lz * 0.23 + lx * 0.6));
+      colors.push(tmp.r, tmp.g, tmp.b);
+    }
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+    geo.computeVertexNormals();
+    const terrain = new THREE.Mesh(geo, new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: grad }));
+    terrain.scale.x = side;
+    terrain.position.set(side * 22.5, 0, -5);
+    terrain.receiveShadow = isFinal;
     const bank = new THREE.Group();
-    const cliff = new THREE.Mesh(new THREE.BoxGeometry(26, 7.5, 95), rockMat);
-    cliff.position.set(side * 20.5, 2.35, -5);
-    cliff.receiveShadow = isFinal;
-    addCleanEdges(cliff, 30, 0x2b2d34, 0.35);
-    bank.add(cliff);
-
-    const top = new THREE.Mesh(new THREE.BoxGeometry(27, 1.2, 96), grassMat);
-    top.position.set(side * 20.8, 6.45, -5);
-    top.receiveShadow = isFinal;
-    bank.add(top);
+    bank.add(terrain);
     return bank;
   }
   const leftBank = buildBank(-1);
   const rightBank = buildBank(1);
   scene.add(leftBank, rightBank);
+
+  // Batu-batu sungai tertanam separuh di air & lereng (menyatu, tidak melayang)
+  const riverRockMat = new THREE.MeshToonMaterial({ color: 0x8d99a6, gradientMap: grad });
+  const rockCount = 46;
+  const riverRocks = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), riverRockMat, rockCount);
+  {
+    const d = new THREE.Object3D();
+    for (let i = 0; i < rockCount; i++) {
+      const side = i % 2 === 0 ? -1 : 1;
+      const z = -46 + (i * 2.13) % 92;
+      const edge = 6.4 + ((i * 37) % 10) / 10 * 2.6;
+      const sc = 0.55 + ((i * 53) % 10) / 10 * 1.15;
+      d.position.set(side * edge, -0.25 + ((i * 29) % 10) / 10 * 0.75, z);
+      d.rotation.set(i * 1.3, i * 2.1, i * 0.7);
+      d.scale.set(sc, sc * 0.72, sc);
+      d.updateMatrix();
+      riverRocks.setMatrixAt(i, d.matrix);
+    }
+  }
+  scene.add(riverRocks);
 
   // Pepohonan Instanced di atas kedua tebing (hemat CPU, 3-layer world dressing)
   const trunkMat = new THREE.MeshToonMaterial({ color: 0x7c5a3c, gradientMap: grad });

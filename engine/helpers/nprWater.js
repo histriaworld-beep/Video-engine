@@ -50,11 +50,12 @@ export function createNprWater(options = {}) {
         vec3 p = position;
         float t = uTime * uWaveSpeed;
 
-        // 4 lapis gelombang silang (mencegah pola "ulat bergelinding" 1 arah)
-        float w1 = sin(dot(p.xz, vec2(0.28, 0.14)) + t * 1.45) * 0.45;
-        float w2 = sin(dot(p.xz, vec2(-0.19, 0.31)) + t * 1.15) * 0.30;
-        float w3 = sin(dot(p.xz, vec2(0.47, -0.38)) + t * 2.10) * 0.15;
-        float w4 = sin(dot(p.xz, vec2(-0.63, -0.22)) + t * 2.65) * 0.10;
+        // Gelombang dominan mengalir ke hilir (+Z): fase bergerak searah arus sungai,
+        // variasi menyamping kecil saja agar arah aliran terbaca satu jalur.
+        float w1 = sin(p.z * 0.42 - t * 2.2 + sin(p.x * 0.35) * 0.6) * 0.5;
+        float w2 = sin(p.z * 0.85 - t * 3.1 + p.x * 0.22) * 0.28;
+        float w3 = sin(p.z * 1.7 - t * 4.4 - p.x * 0.5) * 0.14;
+        float w4 = sin(p.x * 0.9 + p.z * 0.3 - t * 1.4) * 0.08;
 
         float elev = (w1 + w2 + w3 + w4) * uWaveHeight;
         p.y += elev;
@@ -83,8 +84,9 @@ export function createNprWater(options = {}) {
         vec3 col = mix(uDeep, uShallow, h);
 
         // Pola riak / caustics tipis bergerak
-        float c1 = sin((vUv.x * 65.0 + uTime * 0.35) + sin(vUv.y * 45.0 - uTime * 0.25));
-        float c2 = cos((vUv.y * 58.0 - uTime * 0.30) + cos(vUv.x * 40.0 + uTime * 0.20));
+        // Riak memanjang searah arus (vUv.y menurun = ke hilir pada bidang sungai)
+        float c1 = sin((vUv.y * 90.0 + uTime * 1.6) + sin(vUv.x * 26.0) * 1.4);
+        float c2 = cos((vUv.y * 64.0 + uTime * 1.15) + cos(vUv.x * 18.0) * 1.1);
         float ripple = smoothstep(0.72, 0.96, c1 * c2);
         col = mix(col, uFoam, ripple * 0.24);
 
