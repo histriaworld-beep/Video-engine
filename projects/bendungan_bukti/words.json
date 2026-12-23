@@ -1,0 +1,69 @@
+{
+  "words": [
+    {
+      "word": "BENDUNGAN",
+      "start": 0.3,
+      "end": 0.85
+    },
+    {
+      "word": "RAKSASA",
+      "start": 0.95,
+      "end": 1.5
+    },
+    {
+      "word": "SUNGAI",
+      "start": 3.3,
+      "end": 3.85
+    },
+    {
+      "word": "DITAHAN",
+      "start": 3.95,
+      "end": 4.5
+    },
+    {
+      "word": "FONDASI",
+      "start": 6.3,
+      "end": 6.85
+    },
+    {
+      "word": "DIGALI",
+      "start": 6.95,
+      "end": 7.5
+    },
+    {
+      "word": "DINDING",
+      "start": 9.3,
+      "end": 9.85
+    },
+    {
+      "word": "NAIK",
+      "start": 9.95,
+      "end": 10.5
+    },
+    {
+      "word": "AIR",
+      "start": 12.3,
+      "end": 12.85
+    },
+    {
+      "word": "MEMUTAR",
+      "start": 12.95,
+      "end": 13.5
+    },
+    {
+      "word": "TURBIN",
+      "start": 13.6,
+      "end": 14.15
+    },
+    {
+      "word": "LISTRIK",
+      "start": 15.3,
+      "end": 15.85
+    },
+    {
+      "word": "MENYALA",
+      "start": 15.95,
+      "end": 16.5
+    }
+  ]
+}
