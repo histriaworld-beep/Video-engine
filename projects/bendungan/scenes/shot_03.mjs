@@ -1,6 +1,8 @@
 import { buildBendunganWorld, addCleanEdges, createExcavator, easeInOutQuint } from './bendungan_world.js';
 import { createFlowRibbon } from '/engine/helpers/nprWater.js';
 import { snapToSurface, checkPlacement } from '/engine/helpers/snapToSurface.js';
+import { ThreeMaterialFactory } from '/premium-library/core/materialManager/threeMaterialFactory.js';
+import { buildExcavator20t } from '/premium-library/assets/construction/excavator_20t.js';
 
 export async function buildShot({ scene, camera, THREE, createToonGradient, mode }) {
   const world = buildBendunganWorld({ scene, THREE, createToonGradient, mode });
@@ -41,7 +43,7 @@ export async function buildShot({ scene, camera, THREE, createToonGradient, mode
   }
   for (const side of [-1, 1]) {
     const wing = new THREE.Mesh(new THREE.BoxGeometry(4.6, 3.4, 0.7), ringMat);
-    wing.position.set(-6.2, 1.2, -9.5 + side * 3.6);
+    wing.position.set(-7.8, 1.2, -9.5 + side * 4.1);
     wing.rotation.y = side * 0.5;
     addCleanEdges(wing, 30, 0x1b1e28, 0.5);
     scene.add(wing);
@@ -49,8 +51,8 @@ export async function buildShot({ scene, camera, THREE, createToonGradient, mode
   // Buih di mulut terowongan
   const foamMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 });
   for (let i = 0; i < 9; i++) {
-    const foam = new THREE.Mesh(new THREE.SphereGeometry(0.32 + (i % 3) * 0.14, 10, 8), foamMat);
-    foam.position.set(-6.9 + (i % 3) * 0.5, 0.32, -11.1 + i * 0.42);
+    const foam = new THREE.Mesh(new THREE.SphereGeometry(0.17 + (i % 3) * 0.07, 10, 8), foamMat);
+    foam.position.set(-6.9 + (i % 3) * 0.4, 0.16, -11.1 + i * 0.36);
     foam.scale.y = 0.45;
     scene.add(foam);
   }
@@ -75,16 +77,18 @@ export async function buildShot({ scene, camera, THREE, createToonGradient, mode
   scene.add(cofferdam);
 
   // Ekskavator kuning menapak aman di atas cofferdam
-  const excavator = createExcavator(world.grad);
+  const excavatorBuilt = buildExcavator20t(THREE, new ThreeMaterialFactory(THREE));
+  const excavator = excavatorBuilt.root || excavatorBuilt.group || excavatorBuilt;
+  excavator.scale.setScalar(0.85);
   excavator.position.set(-0.6, 0.5, -1.2);
-  excavator.rotation.y = -0.35;
+  excavator.rotation.y = -0.9;
   scene.add(excavator);
   snapToSurface(excavator, 0.35, { shadowParent: scene, shadowOpacity: 0.34 });
   checkPlacement('ExcavatorKuning', 'land_machine', 'COFFERDAM');
 
   // Pindahkan host ke atas tanggul kering sebelah ekskavator (100% logis & jelas terlihat!)
   world.host.position.set(3.8, 0.5, 0.2);
-  world.host.scale.setScalar(1.05);
+  world.host.scale.setScalar(0.62);
   snapToSurface(world.host, 0.35, { shadowParent: scene, shadowOpacity: 0.30 });
   checkPlacement('HostEngineer', 'character', 'COFFERDAM');
 
@@ -98,15 +102,19 @@ export async function buildShot({ scene, camera, THREE, createToonGradient, mode
     world.mainFlow.position.y = -dryT * 1.15;
 
     // Ekskavator menggali halus
-    excavator.userData.armGroup.rotation.z = Math.sin(tSec * 2.4) * 0.14;
+    const boomPremium = excavator.getObjectByName('boom');
+    if (boomPremium) boomPremium.rotation.x = Math.sin(tSec * 2.4) * 0.1;
 
     // Host merayakan "Progres 10%!"
     world.host.userData.armR.rotation.z = -2.35 + Math.sin(tSec * 5.2) * 0.18;
 
     // Kamera terbuka lebar menampilkan terowongan + ribbon + ekskavator + host
     const e = easeInOutQuint(progress);
-    camera.position.set(3.8 - e * 4.5, 8.8 - e * 1.4, 18.8 - e * 4.2);
-    camera.lookAt(-0.8, 1.8, -4.2);
+    if (tSec < 13.4) { camera.position.set(7, 7.5, 10); camera.lookAt(-6.5, 1.2, -8); }
+    else if (tSec < 14.6) { camera.position.set(-1.5, 4.2, -1); camera.lookAt(-7.2, 1.3, -9.5); }
+    else if (tSec < 15.8) { camera.position.set(8, 8.5, 14); camera.lookAt(-1, 1.2, -2); }
+    else if (tSec < 16.8) { camera.position.set(5.5, 5.5, 7); camera.lookAt(-0.6, 1.6, -1.2); }
+    else { camera.position.set(6, 6.5, 9); camera.lookAt(2.8, 1.4, -0.5); }
     world.host.lookAt(camera.position.x, world.host.position.y, camera.position.z);
   };
 }

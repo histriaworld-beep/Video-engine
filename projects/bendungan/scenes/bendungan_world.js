@@ -163,26 +163,26 @@ export function createHostCharacter(grad, mood = 'happy') {
   head.position.y = 2.15;
   group.add(head);
 
-  const facePlane = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.62), faceMat);
-  facePlane.position.set(0, 2.14, 0.44);
+  const facePlane = new THREE.Mesh(new THREE.CircleGeometry(0.37, 24), faceMat);
+  facePlane.position.set(0, 2.02, 0.47);
   group.add(facePlane);
 
   // Helm proyek oranye
   const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.51, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), helmetMat);
-  helmet.position.y = 2.24;
+  helmet.position.y = 2.36;
   addCleanEdges(helmet, 40, 0x1b1e28, 0.45);
   group.add(helmet);
 
   const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.58, 0.07, 18), helmetMat);
-  brim.position.set(0, 2.24, 0.05);
+  brim.position.set(0, 2.34, 0.05);
   group.add(brim);
   // Lampu helm
   const lampBase = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.2, 0.1), limbMat);
-  lampBase.position.set(0, 2.48, 0.46);
+  lampBase.position.set(0, 2.58, 0.44);
   group.add(lampBase);
   const lampLens = new THREE.Mesh(new THREE.CircleGeometry(0.07, 14),
     new THREE.MeshBasicMaterial({ color: 0xffe66d }));
-  lampLens.position.set(0, 2.48, 0.515);
+  lampLens.position.set(0, 2.58, 0.495);
   group.add(lampLens);
 
   group.userData = { armL, armR, head, faceMat };
@@ -234,6 +234,25 @@ export function createExcavator(grad) {
   armGroup.add(boom1, boom2, bucket);
   g.add(armGroup);
 
+  for (const tz of [0.72, -0.72]) {
+    for (let i = 0; i < 5; i++) {
+      const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.21, 0.6, 12), yellow);
+      wheel.rotation.x = Math.PI / 2;
+      wheel.position.set(-1.05 + i * 0.52, 0.27, tz);
+      g.add(wheel);
+    }
+  }
+  const hydro = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 1.7, 8),
+    new THREE.MeshToonMaterial({ color: 0xd7dde5, gradientMap: grad }));
+  hydro.position.set(1.35, 1.85, 0.24);
+  hydro.rotation.z = -0.7;
+  armGroup.add(hydro);
+  for (let i = 0; i < 4; i++) {
+    const tooth = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.34, 6), dark);
+    tooth.position.set(3.28, -0.12, -0.36 + i * 0.24);
+    tooth.rotation.z = Math.PI;
+    armGroup.add(tooth);
+  }
   g.userData.armGroup = armGroup;
   return g;
 }
@@ -297,8 +316,8 @@ export function buildBendunganWorld({ scene, THREE, createToonGradient, mode }) 
     const pos = geo.attributes.position;
     const colors = [];
     const cSand = new THREE.Color(0xc8a97e);
-    const cRock = new THREE.Color(0x8a7a68);
-    const cRockDark = new THREE.Color(0x6f6254);
+    const cRock = new THREE.Color(0x7e8a94);
+    const cRockDark = new THREE.Color(0x5d6a74);
     const cGrass = new THREE.Color(0x6db35c);
     const cGrassLight = new THREE.Color(0x8fce72);
     const tmp = new THREE.Color();
@@ -306,19 +325,19 @@ export function buildBendunganWorld({ scene, THREE, createToonGradient, mode }) 
       const lx = pos.getX(i);           // -15..15, tepi sungai di lx=-15 (sebelum mirror)
       const lz = pos.getZ(i);
       const t = (lx + 15) / 30;         // 0 tepi sungai, 1 daratan tinggi
-      const rise = Math.pow(Math.max(0, t - 0.12) / 0.88, 1.35) * 8.2;
+      const rise = Math.pow(Math.max(0, t - 0.03) / 0.97, 1.12) * 9.0;
       const noise = Math.sin(lz * 0.32 + lx * 0.9) * 0.55 + Math.sin(lz * 0.11 - lx * 0.4) * 0.8;
       const y = -1.1 + rise + noise * Math.min(1, t * 2.2);
       pos.setY(i, y);
       if (y < 0.4) tmp.copy(cSand).lerp(cRock, Math.max(0, (y + 1.1) / 1.5));
-      else if (y < 4.6) tmp.copy(cRock).lerp(cRockDark, 0.5 + 0.5 * Math.sin(lz * 0.7 + lx));
-      else if (y < 6.4) tmp.copy(cRock).lerp(cGrass, (y - 4.6) / 1.8);
+      else if (y < 2.7) tmp.copy(cRock).lerp(cRockDark, 0.5 + 0.5 * Math.sin(lz * 0.7 + lx));
+      else if (y < 4.3) tmp.copy(cRock).lerp(cGrass, (y - 2.7) / 1.6);
       else tmp.copy(cGrass).lerp(cGrassLight, 0.5 + 0.5 * Math.sin(lz * 0.23 + lx * 0.6));
       colors.push(tmp.r, tmp.g, tmp.b);
     }
     geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
     geo.computeVertexNormals();
-    const terrain = new THREE.Mesh(geo, new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: grad }));
+    const terrain = new THREE.Mesh(geo, new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: grad, side: THREE.DoubleSide }));
     terrain.scale.x = side;
     terrain.position.set(side * 22.5, 0, -5);
     terrain.receiveShadow = isFinal;
@@ -339,9 +358,9 @@ export function buildBendunganWorld({ scene, THREE, createToonGradient, mode }) 
     for (let i = 0; i < rockCount; i++) {
       const side = i % 2 === 0 ? -1 : 1;
       const z = -46 + (i * 2.13) % 92;
-      const edge = 6.4 + ((i * 37) % 10) / 10 * 2.6;
-      const sc = 0.55 + ((i * 53) % 10) / 10 * 1.15;
-      d.position.set(side * edge, -0.25 + ((i * 29) % 10) / 10 * 0.75, z);
+      const edge = 7.6 + ((i * 37) % 10) / 10 * 2.2;
+      const sc = 0.34 + ((i * 53) % 10) / 10 * 0.62;
+      d.position.set(side * edge, -0.42 + ((i * 29) % 10) / 10 * 0.5, z);
       d.rotation.set(i * 1.3, i * 2.1, i * 0.7);
       d.scale.set(sc, sc * 0.72, sc);
       d.updateMatrix();
@@ -360,12 +379,14 @@ export function buildBendunganWorld({ scene, THREE, createToonGradient, mode }) 
   for (let i = 0; i < treeCount; i++) {
     const side = i % 2 === 0 ? -1 : 1;
     const z = -38 + (i % 12) * 6.5;
-    const x = side * (11.5 + (i % 4) * 3.1);
-    dummy.position.set(x, 7.9, z);
+    const x = side * (15.5 + (i % 4) * 3.4);
+    const tt = Math.min(1, (Math.abs(x) - 7.5) / 30);
+    const groundY = -1.1 + Math.pow(Math.max(0, tt - 0.03) / 0.97, 1.12) * 9.0;
+    dummy.position.set(x, groundY + 0.85, z);
     dummy.scale.setScalar(0.85 + (i % 3) * 0.22);
     dummy.updateMatrix();
     trunks.setMatrixAt(i, dummy.matrix);
-    dummy.position.y = 10.1;
+    dummy.position.y = groundY + 3.0;
     dummy.updateMatrix();
     leaves.setMatrixAt(i, dummy.matrix);
   }
@@ -374,10 +395,10 @@ export function buildBendunganWorld({ scene, THREE, createToonGradient, mode }) 
   scene.add(trunks, leaves);
 
   // Bukit/Gunung jauh (Background/Horizon — castShadow: false untuk LOD hemat CPU)
-  const hillMat = new THREE.MeshToonMaterial({ color: 0x8da9bd, gradientMap: grad });
+  const hillMat = new THREE.MeshToonMaterial({ color: 0x7fa8a0, gradientMap: grad });
   for (let i = 0; i < 7; i++) {
-    const hill = new THREE.Mesh(new THREE.ConeGeometry(22 + (i % 3) * 6, 20 + (i % 4) * 5, 7), hillMat);
-    hill.position.set(-48 + i * 16, 8, -78 - (i % 2) * 14);
+    const hill = new THREE.Mesh(new THREE.ConeGeometry(26 + (i % 3) * 7, 13 + (i % 4) * 3, 9), hillMat);
+    hill.position.set(-52 + i * 17, 4.5, -86 - (i % 2) * 14);
     hill.castShadow = false;
     scene.add(hill);
   }

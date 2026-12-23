@@ -85,14 +85,14 @@ export function createNprWater(options = {}) {
 
         // Pola riak / caustics tipis bergerak
         // Riak memanjang searah arus (vUv.y menurun = ke hilir pada bidang sungai)
-        float c1 = sin((vUv.y * 90.0 + uTime * 1.6) + sin(vUv.x * 26.0) * 1.4);
-        float c2 = cos((vUv.y * 64.0 + uTime * 1.15) + cos(vUv.x * 18.0) * 1.1);
+        float c1 = sin((vUv.y * 150.0 + uTime * 2.4) + sin(vUv.x * 40.0) * 1.2);
+        float c2 = cos((vUv.y * 110.0 + uTime * 1.8) + cos(vUv.x * 28.0) * 1.0);
         float ripple = smoothstep(0.72, 0.96, c1 * c2);
-        col = mix(col, uFoam, ripple * 0.24);
+        col = mix(col, uFoam, ripple * 0.13);
 
         // Garis busa putih tipis di puncak gelombang
         float crestFoam = smoothstep(0.13, 0.20, vElev);
-        col = mix(col, uFoam, crestFoam * 0.55);
+        col = mix(col, uFoam, crestFoam * 0.32);
 
         // Blend lembut ke fog cakrawala (menghilangkan ujung kotak di kejauhan)
         float fogFactor = smoothstep(uFogNear, uFogFar, vFogDepth);
